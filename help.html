@@ -15,13 +15,13 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Submit Later Help | Action Flows, WhatsApp, Forms and Webhooks</title>
-<meta name="description" content="Step-by-step guides for recording Action Flows, scheduling WhatsApp messages, importing Google Forms and running webhooks. Practical examples and troubleshooting.">
+<title>Submit Later Help | Page Monitor, Action Flows, WhatsApp and Web Tools</title>
+<meta name="description" content="Step-by-step guides for Page Monitor and auto-refresh, Action Flows, WhatsApp scheduling, Timed Forms and Webhook Scheduler, with practical examples and troubleshooting.">
 <link rel="canonical" href="https://submitlater.co.in/help.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Submit Later">
 <meta property="og:title" content="Submit Later Help and User Guides">
-<meta property="og:description" content="Step-by-step guides for recording Action Flows, scheduling WhatsApp messages, importing Google Forms and running webhooks. Practical examples and troubleshooting.">
+<meta property="og:description" content="Step-by-step guides for Page Monitor and auto-refresh, Action Flows, WhatsApp scheduling, Timed Forms and Webhook Scheduler, with practical examples and troubleshooting.">
 <meta property="og:url" content="https://submitlater.co.in/help.html">
 <meta property="og:image" content="https://submitlater.co.in/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,8 +29,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
-<script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=20261112-social2">
+<script src="theme.js?v=20261125-white"></script>
+<link rel="stylesheet" href="style.css?v=20261125-white">
 <link rel="stylesheet" href="help.css?v=20261103-guides">
 </head>
 <body class="guide-page">
@@ -40,6 +40,7 @@
     <a class="brand" href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Submit Later</a>
     <nav class="main-nav" id="main-nav" aria-label="Main">
       <a href="index.html#features">Features</a>
+      <a href="page-watcher.html">Page Monitor</a>
       <a href="whatsapp-scheduler.html">WhatsApp</a>
       <a href="index.html#uses">Use cases</a>
       <a href="pricing.html">Pricing</a>
@@ -58,9 +59,9 @@
   </div>
 </header>
 <div class="page-hero"><div class="wrap">
-  <span class="guide-eyebrow">Guides for extension 1.3 and the web tools</span>
+  <span class="guide-eyebrow">Guides for extension 1.4 and the web tools</span>
   <h1>A clear next step for every task.</h1>
-  <p>Record your first flow, prepare a message or publish a timed form. Follow a complete example and check the result before making it part of your routine.</p>
+  <p>Set up a page alert, record a flow, prepare a message or publish a timed form. Follow a complete example and check the result before making it part of your routine.</p>
 </div></div>
 <main class="guide-layout">
       <nav class="guide-nav" aria-label="Guide topics">
@@ -68,7 +69,7 @@
         <a href="#start">Choose the right tool</a>
         <a href="#button">Schedule a button press</a>
         <a href="#reopen">Reopen a page &amp; repeat</a>
-        <a href="#watch">Watch a page for changes</a>
+        <a href="#watch">Page Monitor &amp; auto-refresh</a>
         <a href="#flows">Record an Action Flow</a>
         <a href="#gmail">Example: prepare a Gmail draft</a>
         <a href="#build">Build &amp; edit steps</a>
@@ -92,7 +93,7 @@
             <a href="#button"><b>“I've filled it in. Send it later.”</b><span>Schedule one button press in the tab you already have open.</span><span class="guide-link">Button scheduling →</span></a>
             <a href="#reopen"><b>“Open the page and click for me.”</b><span>Revisit a saved page for a button that needs no typed information.</span><span class="guide-link">Reopen and press →</span></a>
             <a href="#flows"><b>“Repeat these steps on a website.”</b><span>Open a page, fill fields, choose options and check the result.</span><span class="guide-link">Action Flows →</span></a>
-            <a href="#watch"><b>“Tell me when this page changes.”</b><span>Reload a page on a timer and ring you, or press a button, when text appears, disappears or changes.</span><span class="guide-link">Watch a page →</span></a>
+            <a href="#watch"><b>“Tell me when this page changes.”</b><span>Watch text, a selected area or a number, then alert you or run a chosen response.</span><span class="guide-link">Page Monitor →</span></a>
             <a href="#whatsapp"><b>“Send a WhatsApp reminder.”</b><span>Choose people, write messages and add a photo or video.</span><span class="guide-link">WhatsApp scheduling →</span></a>
           </div>
           <h3>Before your first try</h3>
@@ -135,32 +136,69 @@
         </section>
 
         <section id="watch" aria-labelledby="watch-title">
-          <p class="guide-eyebrow">Refresh and alert</p>
-          <h2 id="watch-title">Watch a page for changes</h2>
-          <p>Use this when you are waiting for something to show up: a product back in stock, a seat or appointment opening, a status changing, or a price moving.</p>
+          <p class="guide-eyebrow">Page Monitor and auto-refresh</p>
+          <h2 id="watch-title">Build a trigger, check and response rule</h2>
+          <p>Use this when you are waiting for something to show up or cross a value: a product back in stock, a seat or appointment opening, a queue changing, or a price moving beyond a threshold.</p>
           <div class="guide-example"><b>Example: an appointment slot</b><p>Open the booking page, choose <b>This text disappears</b> with “No slots available”, check every minute, and let it ring you when it changes.</p></div>
           <ol class="guide-steps">
-            <li>Open the page in a tab and click the Submit Later icon, then <b>Watch this page for changes</b>. Allow access to the site when Chrome asks: watching reloads and reads that page.</li>
-            <li>Under <b>Tell me when</b>, choose <b>This text appears</b> or <b>This text disappears</b> and type the text, or choose <b>Anything changes in an area</b> and click the part of the page to watch. You can limit text to an area too.</li>
-            <li>Choose how often to check (every second to every hour) and when to stop (1 hour to 7 days, or after a number of checks). <b>Vary the timing a little</b> spreads the checks so they look less regular.</li>
-            <li>Under <b>When it happens</b>, choose <b>Ring me</b>, or <b>Press a button for me</b> and click the button. <b>Keep watching</b> rings again on each new change.</li>
-            <li>Click <b>Start watching</b>. A small bar at the bottom of the page shows the next check, with Pause and Stop. The popup lists the watch too.</li>
+            <li>Open the page, click the Submit Later icon and choose <b>Watch or auto-refresh this page</b>. Allow access when Chrome asks; monitoring needs to read the page you selected.</li>
+            <li>Under <b>Choose the trigger</b>, choose text appearing/disappearing, any change in an area, or <b>A number meets a condition</b>. Pick the smallest useful area when the rest of the page changes often.</li>
+            <li>Under <b>Choose when to check</b>, select a preset or <b>Custom interval…</b>, then set a stopping time or check limit. The default restarts the countdown when you use the page so a reload does not interrupt your work.</li>
+            <li>Under <b>Choose the response</b>, ring and highlight it, press one picked button, or start a saved Action Flow. You can also focus the window, read a custom message aloud, email your account or call an HTTPS webhook.</li>
+            <li>Open <b>More options</b> only when you need a daily window, live or background checking, special reload behavior, page actions, auto-start, or a different CAPTCHA/error policy.</li>
+            <li>Read the <b>Rule preview</b>, then click <b>Start watching</b>. The page timer has Restart, Pause and Stop. Open <b>Monitors</b> from the extension popup to manage every active rule together.</li>
           </ol>
-          <p><b>Just want the page refreshed?</b> Choose <b>Just refresh</b> at the top of the box and pick how often, from every second to every hour. Refreshing is free and never uses a schedule. <b>Alt+Shift+R</b> starts or stops it on the current page with your last interval; <b>Alt+Shift+W</b> opens the watch box.</p>
+          <p><b>Just want the page refreshed?</b> Choose <b>Just refresh</b> and use a preset from every second to every hour, or a custom interval up to 24 hours. Refreshing is free and never uses a schedule. <b>Alt+Shift+R</b> starts or stops it on the current page with your last interval; <b>Alt+Shift+W</b> opens the watch box.</p>
+
+          <h3>Which trigger should you use?</h3>
           <dl class="guide-definitions">
-            <dt>Several keywords, patterns and selectors</dt><dd>Put one keyword per line and choose <b>any</b> or <b>all</b> of them. Match plain text, a pattern (regular expression), a CSS selector or an XPath, in the visible text or the page source. Save a set as a template to reuse it.</dd>
-            <dt>Timing</dt><dd>Check at a random time in a range, start at a set time, or only between set hours on chosen days. <b>Stop when I click or type</b> ends it as soon as you use the page.</dd>
-            <dt>With the tab closed</dt><dd><b>Keep checking even if I close this tab</b> opens the page in the background for each check (at most once a minute), and keeps going after Chrome restarts.</dd>
-            <dt>Live and automatic</dt><dd><b>Check the moment the page changes</b> listens without reloading. <b>Also start this by itself on pages like…</b> creates an auto-start rule for addresses that match a pattern; rules are listed in the popup.</dd>
-            <dt>Email and webhook alerts</dt><dd>Under <b>When it happens</b>, tick <b>Email me</b> (to your account address) or <b>Send to a webhook</b> and paste a Discord, Slack or Telegram webhook, or any HTTPS address. <b>Send a test</b> checks it. Alerts need a free account: 10 of each a day on the free plan, 200 with Pro.</dd>
-            <dt>Actions and scripts</dt><dd>Under <b>More options → Actions</b>, tick ready-made actions to run on each check or when it happens: scroll to the bottom, click "Load more", close cookie banners and pop-ups, expand "Show more" sections, keep the session alive. With Pro you can add your own JavaScript; Chrome asks you to allow user scripts first (<b>Set up custom scripts</b> shows how).</dd>
-            <dt>Write it with AI</dt><dd>Not sure how to write a CSS selector, XPath or pattern? Click <b>Write it with AI</b>, describe it in words, and it fills it in from the page. It needs a free account: 5 suggestions a day free, 50 with Pro.</dd>
-            <dt>Keep the tab open</dt><dd>The watch uses that tab. Closing it, or restarting Chrome, stops the watch. You can still use other tabs.</dd>
-            <dt>It waits while you type</dt><dd>A check never reloads the page while you are typing or clicking in it, and never reloads a tab that has a button press scheduled.</dd>
-            <dt>More options</dt><dd><b>Hard refresh</b> skips the browser's cache. <b>Don't reload</b> only reads the page, for pages that update by themselves.</dd>
-            <dt>When it needs you</dt><dd>If the page shows a CAPTCHA, asks you to slow down, or keeps showing an error, the watch pauses and rings you. Resume it from the page bar or the popup.</dd>
-            <dt>What it costs</dt><dd>Starting a watch uses one schedule (a guest try or a free-plan schedule; unlimited on Pro). The checks are free. Up to 10 watches at a time.</dd>
+            <dt>This appears</dt><dd>Use it for a positive signal that is not on the page yet: “In stock”, “Book now”, “Results declared” or a new status. If the phrase already exists elsewhere, use <b>Pick an area</b>.</dd>
+            <dt>This disappears</dt><dd>Use it for a blocking or waiting message that is visible now: “Sold out”, “No slots available”, “Pending” or “In queue”.</dd>
+            <dt>Anything changes</dt><dd>Pick a status panel, result list, queue position, inventory row or price card when the new wording is unknown. Avoid watching the whole page if ads, clocks or banners change constantly.</dd>
+            <dt>A number meets a condition</dt><dd>Pick one price, count, score or queue value. Use above/below/equal/between when the condition becoming true matters. Use <b>crosses above</b> or <b>crosses below</b> when you want a fresh move through the boundary. The rule will not start if its ordinary condition is already true.</dd>
+            <dt>Several keywords, patterns and selectors</dt><dd>Put one keyword per line and choose <b>any</b> or <b>all</b>. Match plain text, a regular expression, CSS selector or XPath in visible text or page-source HTML. Save repeated sets as templates. <b>Write it with AI</b> can draft a selector, XPath or pattern from your description when you are signed in.</dd>
+            <dt>Just refresh</dt><dd>Use this when you only need a page kept current and do not need a match or alert. It is also useful before manually watching a slow dashboard or queue.</dd>
           </dl>
+
+          <details class="guide-details" open>
+            <summary>Useful starting recipes</summary>
+            <dl class="guide-definitions">
+              <dt>Product restock or limited release</dt><dd><b>This disappears</b> → “Out of stock”; check every 1–5 minutes; <b>Ring me</b> + <b>Focus the browser window</b>. Pick the product-status area so recommendations do not cause a match.</dd>
+              <dt>Appointment, visa or ticket availability</dt><dd><b>This disappears</b> → “No appointments available”; check during the service's working hours; ring and optionally email. Use background checking only if a fresh page does not require you to sign in again.</dd>
+              <dt>Result, admission or application decision</dt><dd><b>This appears</b> → “Results declared” or the expected status; check every few minutes; ring and highlight. This is safer than auto-pressing anything.</dd>
+              <dt>Operations, deployment or support queue</dt><dd><b>Anything changes</b> in the exact status/list area; use <b>Don't reload</b> for a dashboard that updates itself, or <b>Live</b> for an immediate DOM change; send a Slack/Discord webhook when a team needs the alert.</dd>
+              <dt>Price, auction or inventory count</dt><dd><b>A number meets a condition</b>; pick the smallest value cell; require two or three consecutive checks if the page flickers; add a cooldown if you keep watching. For financial decisions, ring and review the live page yourself.</dd>
+              <dt>Routine auto-refresh</dt><dd><b>Just refresh</b>; choose the interval, whether to vary it, a stop limit and the timer corner. Use <b>Never resubmit a form</b> on a results page reached after a form submission.</dd>
+            </dl>
+          </details>
+
+          <h3>Choose how the page is checked</h3>
+          <dl class="guide-definitions">
+            <dt>Normal reload</dt><dd>Best for ordinary pages whose latest content arrives with a refresh. <b>Hard refresh</b> also skips the browser cache; use it only when a normal reload stays stale.</dd>
+            <dt>Don't reload</dt><dd>Reads the current page on each interval. Use it for dashboards or apps that fetch their own updates, so Submit Later does not interrupt them.</dd>
+            <dt>Live</dt><dd>Checks after the page's HTML changes instead of waiting for the next interval. It helps on self-updating status panels, but cannot read values drawn only on a canvas or inside a cross-origin frame.</dd>
+            <dt>With the tab closed</dt><dd><b>Keep checking even if I close this tab</b> opens a temporary background tab for each check, at most once a minute, and survives a Chrome restart. It is not suitable when the page needs unsaved form state or a fresh login each time.</dd>
+            <dt>Timing and page use</dt><dd>Use a random range, future start, chosen days or daily window. The weekday market-hours shortcut fills 09:15–15:30 and remains editable. When you click, type or scroll on the page, choose whether to restart the countdown, pause monitoring or stop it.</dd>
+          </dl>
+
+          <h3>Choose the response that fits the risk</h3>
+          <dl class="guide-definitions">
+            <dt>Ring me</dt><dd>Best for purchases, appointments, prices, payments and anything needing judgment. It shows a notification, sounds a chime and highlights the result; optional focus, local spoken alert and placeholders such as <code>{website}</code> or <code>{value}</code> add context.</dd>
+            <dt>Press a button for me</dt><dd>Use only for one low-risk, repeatable button whose effect you understand. Do not use it for an order, payment or irreversible submission.</dd>
+            <dt>Run an Action Flow</dt><dd>Use when the response needs several steps. Create and test the flow first, then select it in the watch. Recognized final actions such as Buy, Pay or Submit still pause for confirmation.</dd>
+            <dt>Email and webhook</dt><dd>These need a Submit Later account. Email uses your account address; HTTPS webhooks support services such as Discord, Slack, Telegram or Ntfy-compatible endpoints. Use <b>Send a test</b> before relying on the rule.</dd>
+            <dt>Repeated numeric alerts</dt><dd><b>Confirm it for</b> ignores a brief one-check spike. <b>Alert cooldown</b> limits how soon another alert can be delivered after the rule re-enters the matching state. Tick <b>Keep watching after it happens</b> only when you want later transitions too.</dd>
+          </dl>
+
+          <h3>Where to find advanced controls and saved rules</h3>
+          <dl class="guide-definitions">
+            <dt>More options in the setup box</dt><dd>Open it for reload/live/background controls, countdown position, redirect/CAPTCHA/error behavior, detailed timing, ready-made page actions, custom JavaScript and an address pattern that auto-starts the rule. Ready-made actions can scroll, click Load more, close pop-ups, expand Show more or help keep a session active; run them before reload, after load or when found as appropriate.</dd>
+            <dt>The timer on the watched page</dt><dd>Choose its corner in <b>More options</b>. Use Restart after changing the page yourself, Pause while you work, or Stop to end the rule.</dd>
+            <dt>Monitors in the extension popup</dt><dd>See active and paused watches, the next and last check, check counts and last numeric value. Restart, pause, resume or stop a monitor; review auto-start rules, delete keyword templates and see recent monitor outcomes from the same page.</dd>
+            <dt>CAPTCHAs, redirects and errors</dt><dd><b>Pause and alert me</b> is the safest default for a CAPTCHA, access block or repeated unreadable page. You can choose Continue or Stop. Redirects can stay tied to the original address or follow a new permitted address. Submit Later never solves a CAPTCHA or bypasses access controls.</dd>
+            <dt>Cost and limits</dt><dd>Starting a watch uses one schedule (a guest try or free-plan schedule; unlimited on Pro), while its checks are free. Plain refresh uses no schedule. Up to 20 watches and refreshes can be active. Choose a reasonable interval and follow the website's terms.</dd>
+          </dl>
+          <p class="guide-note"><b>For traders:</b> page monitoring is a best-effort browser alert, not exchange data or an order-execution system. Quotes may be delayed, canvas-rendered values may be unreadable, and a sleeping browser or changed site can miss an event. Verify the live quote and order details yourself; use an Action Flow for any financial button so its final-action confirmation remains in place.</p>
         </section>
 
         <section id="flows" aria-labelledby="flows-title">
@@ -438,11 +476,11 @@
   <div class="wrap foot-grid">
     <div>
       <a class="brand" href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Submit Later</a>
-      <p>Practical scheduling tools for browser actions, managed form response windows and webhooks—one account, with separate plans for each product.</p>
+      <p>Practical tools for page monitoring, browser actions, managed form response windows and scheduled webhooks.</p>
     </div>
     <div>
       <h4>Product</h4>
-      <a href="index.html#features">Features</a><a href="whatsapp-scheduler.html">WhatsApp scheduler</a><a href="page-watcher.html">Page watcher</a><a href="pricing.html">Pricing</a><a href="help.html">User guide</a><a href="signup.html">Create free account</a><a href="login.html">Log in</a><a href="https://chromewebstore.google.com/detail/ofhnlgiipkjicedfmkeppphhjodjbohc?utm_source=website" data-store-link>Chrome Web Store</a>
+      <a href="index.html#features">Features</a><a href="whatsapp-scheduler.html">WhatsApp scheduler</a><a href="page-watcher.html">Page Monitor</a><a href="pricing.html">Pricing</a><a href="help.html">User guide</a><a href="signup.html">Create free account</a><a href="login.html">Log in</a><a href="https://chromewebstore.google.com/detail/ofhnlgiipkjicedfmkeppphhjodjbohc?utm_source=website" data-store-link>Chrome Web Store</a>
     </div>
     <div>
       <h4>Legal</h4>

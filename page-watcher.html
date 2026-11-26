@@ -14,13 +14,13 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Auto Refresh and Page Monitor for Chrome | Submit Later</title>
-<meta name="description" content="Reload a web page on a timer in Chrome and get a chime and notification when text appears, disappears or changes: back in stock, a free appointment slot, a status update. It can press a button for you too.">
+<title>Page Monitor &amp; Auto Refresh for Chrome | Submit Later</title>
+<meta name="description" content="Build a page-monitoring rule in Chrome: choose what should change, how and when to check, and whether Submit Later should alert, focus the tab, send a webhook or run a chosen action.">
 <link rel="canonical" href="https://submitlater.co.in/page-watcher.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Submit Later">
-<meta property="og:title" content="Watch a page for changes · Submit Later">
-<meta property="og:description" content="Get rung the moment a page changes: back in stock, a slot opening, a status update.">
+<meta property="og:title" content="Page Monitor &amp; Auto Refresh · Submit Later">
+<meta property="og:description" content="Turn a changing web page into a clear trigger, checking schedule and response.">
 <meta property="og:url" content="https://submitlater.co.in/page-watcher.html">
 <meta property="og:image" content="https://submitlater.co.in/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,13 +28,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
-<script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=20261112-social2">
+<script src="theme.js?v=20261125-white"></script>
+<link rel="stylesheet" href="style.css?v=20261125-white">
+<link rel="stylesheet" href="page-watcher.css?v=20261125-white">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How do I get an alert when a web page changes?","acceptedAnswer":{"@type":"Answer","text":"Install the Submit Later Chrome extension, open the page, click the extension and choose Watch this page for changes. Type the text to wait for, or pick an area, choose how often to check, and Submit Later reloads the page and rings you when it happens."}},
-{"@type":"Question","name":"How often can it check?","acceptedAnswer":{"@type":"Answer","text":"Every second to every hour in an open tab, or at most once a minute with the tab closed, with an optional random gap or range."}},
-{"@type":"Question","name":"Does the tab need to stay open?","acceptedAnswer":{"@type":"Answer","text":"Yes. A watch uses the tab you started it in, with Chrome running and the computer awake. You can use other tabs meanwhile."}}
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Submit Later Page Monitor","applicationCategory":"BrowserApplication","operatingSystem":"Google Chrome","description":"Page monitoring and auto-refresh rules with local matching, alerts and optional chosen actions.","url":"https://submitlater.co.in/page-watcher.html","downloadUrl":"https://chromewebstore.google.com/detail/ofhnlgiipkjicedfmkeppphhjodjbohc"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I get an alert when a web page changes?","acceptedAnswer":{"@type":"Answer","text":"Install the Submit Later Chrome extension, open the page, choose Watch or auto-refresh, define the text or area to monitor, choose how often to check and select an alert response."}},
+{"@type":"Question","name":"How often can it check?","acceptedAnswer":{"@type":"Answer","text":"Open-tab presets run from every second to every hour, with custom intervals up to 24 hours. With the tab closed, checks run at most once a minute. An optional random gap or range is available."}},
+{"@type":"Question","name":"Can I use it to monitor a trading dashboard?","acceptedAnswer":{"@type":"Answer","text":"Yes. It can monitor a selected number above, below, between or crossing a threshold, require consecutive confirmations and apply an alert cooldown. For financial workflows, use an alert and review the live page yourself rather than automating an order or payment."}},
+{"@type":"Question","name":"Does the tab need to stay open?","acceptedAnswer":{"@type":"Answer","text":"An ordinary watch uses the tab where it started, with Chrome running and the computer awake. Background checks can reopen a page at a slower minimum interval when configured."}}
+]}
 ]}
 </script>
 </head>
@@ -44,6 +49,7 @@
     <a class="brand" href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Submit Later</a>
     <nav class="main-nav" id="main-nav" aria-label="Main">
       <a href="index.html#features">Features</a>
+      <a class="on" href="page-watcher.html" aria-current="page">Page Monitor</a>
       <a href="whatsapp-scheduler.html">WhatsApp</a>
       <a href="index.html#uses">Use cases</a>
       <a href="pricing.html">Pricing</a>
@@ -65,85 +71,208 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <a class="eyebrow" href="#how"><span>Refresh a page and get rung when it changes</span><span class="tag">New</span></a>
-      <h1 class="compact">Auto-refresh and watch a page. <em>Hear it the moment it changes.</em></h1>
-      <p class="lead">Waiting for a restock, a free appointment slot or a status update? Submit Later reloads the page for you, every 30 seconds to every hour, and rings you when your text appears, disappears or the part you picked changes. It can email you, post to Discord, Slack or Telegram, or press a button for you, too. Just want the page refreshed? That part is free.</p>
+      <a class="eyebrow" href="#workflow"><span>Page Monitor · Auto Refresh</span><span class="tag">New</span></a>
+      <h1 class="compact">Know when a page changes. <em>Decide what happens next.</em></h1>
+      <p class="lead">Turn any changing page into a clear rule: choose the text, number or area that matters, set how and when to check it, then ring, focus the tab, speak, send an alert or run a saved Action Flow when the condition is met. Plain auto-refresh is free.</p>
       <div class="cta-row">
         <a class="btn light lg install" href="https://chromewebstore.google.com/detail/ofhnlgiipkjicedfmkeppphhjodjbohc?utm_source=watch-page" data-store-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Add to Chrome, it's free</a>
-        <a class="btn ghost lg" href="#how">How it works</a>
+        <a class="btn ghost lg" href="#workflow">Explore monitoring</a>
       </div>
-      <p class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Starting a watch uses one schedule</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>The checks are free</span></p>
+      <p class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Matching runs in your browser</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Checks are free</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Pause or stop any time</span></p>
       <p class="mobile-note">Submit Later is a Chrome extension for computers. Open this page on your laptop or desktop to install it.</p>
     </div>
     <div class="hero-visual">
       <div class="browser">
-        <div class="browser-bar"><i></i><i></i><i></i><span>Watching a product page</span></div>
+        <div class="browser-bar"><i></i><i></i><i></i><span>Monitoring a changing page</span></div>
         <img src="watch-demo.gif" width="960" height="600" alt="Animated demo: on a sold-out product page, Submit Later's Watch this page box is set to ring when 'In stock' appears. The page is reloaded every minute until it shows In stock, then an alert bar appears and the status is highlighted.">
       </div>
-      <div class="float-card float-a"><span class="ok-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Found: "In stock"</b><small>after 4 checks · 10:42 AM</small></span></div>
+      <div class="float-card float-a"><span class="ok-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Condition met: “In stock”</b><small>4 checks · alerted at 10:42 AM</small></span></div>
+      <div class="float-card float-b"><span class="mui-tag">Numeric rule</span><span><b>Below $100</b><small>2 confirmations · 10 min cooldown</small></span></div>
     </div>
   </div>
 </section>
 
 <main class="wrap">
 
-<p class="support-guide-link"><a href="help.html#watch">Read the step-by-step guide to watching a page →</a></p>
-<section id="how" class="block">
+<nav class="pm-subnav" aria-label="Page Monitor sections">
+  <a href="#workflow">How rules work</a>
+  <a href="#controls">Where controls are</a>
+  <a href="#capabilities">Capabilities</a>
+  <a href="#scenarios">Scenarios</a>
+  <a href="#privacy-reliability">Privacy &amp; reliability</a>
+  <a href="#questions">FAQ</a>
+</nav>
+<p class="support-guide-link"><a href="help.html#watch">Prefer step-by-step instructions? Open the Page Monitor guide →</a></p>
+
+<section id="workflow" class="block">
   <div class="section-head">
-    <span class="kicker">How it works</span>
-    <h2>Set it once, then get on with your day</h2>
+    <span class="kicker">One understandable rule</span>
+    <h2>Trigger → Check → Respond</h2>
+    <p>Start with the outcome you care about. Submit Later turns it into three decisions you can review before the watch begins.</p>
   </div>
-  <div class="steps">
-    <div class="step"><span class="ic g2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>Open the page, click Watch</b><p>Click the Submit Later icon, then <b>Watch this page for changes</b>. Chrome asks to allow it on that one site, because watching reloads and reads the page.</p></div>
-    <div class="step"><span class="ic g3"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span><b>Say what to wait for</b><p>Text that appears ("In stock"), text that disappears ("No slots available"), or any change in an area you click, like a price or a list. Choose how often to check and when to stop.</p></div>
-    <div class="step"><span class="ic g4"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><b>Get rung when it happens</b><p>A chime, a notification, the tab brought forward and the spot highlighted. Or have it press a button you picked, once, with a real click.</p></div>
+  <div class="pm-workflow" role="list">
+    <article class="pm-workflow-card" role="listitem">
+      <div class="pm-workflow-head"><span class="pm-workflow-number">01</span><h3>Choose the trigger</h3></div>
+      <p>Wait for words to appear or disappear, select an area that may change, compare a number, or use a selector or pattern for a precise target.</p>
+      <div class="pm-choice-list" aria-label="Trigger examples"><span>Text appears</span><span>Area changes</span><span>Number threshold</span><span>Pattern matches</span></div>
+    </article>
+    <article class="pm-workflow-card" role="listitem">
+      <div class="pm-workflow-head"><span class="pm-workflow-number">02</span><h3>Choose when to check</h3></div>
+      <p>Choose a steady or varied interval, selected days and hours, live checking, a reload style and a clear stopping point.</p>
+      <div class="pm-choice-list" aria-label="Checking examples"><span>Every 30 sec</span><span>Weekdays only</span><span>Live changes</span><span>Stop after N</span></div>
+    </article>
+    <article class="pm-workflow-card" role="listitem">
+      <div class="pm-workflow-head"><span class="pm-workflow-number">03</span><h3>Choose the response</h3></div>
+      <p>Ring and highlight the result, focus the tab, speak a custom message, send an email or webhook, or run a button or saved Action Flow you explicitly selected.</p>
+      <div class="pm-choice-list" aria-label="Response examples"><span>Chime + focus</span><span>Voice</span><span>Webhook</span><span>Action Flow</span></div>
+    </article>
   </div>
+  <div class="pm-rule-summary" aria-label="Example page monitoring rule">
+    <span>Rule preview</span>
+    <p><mark>When</mark> “No appointments available” disappears, <mark>check</mark> every 60 seconds from 8 AM to 6 PM, then <mark>respond</mark> with a chime, notification and focused tab.</p>
+    <small>The extension shows the controls behind the rule; this sentence explains the result in plain language.</small>
+  </div>
+</section>
+
+<section class="block" id="controls">
+  <div class="section-head">
+    <span class="kicker">Where to find everything</span>
+    <h2>Start on the page. Manage every rule from the popup.</h2>
+    <p>The everyday controls stay visible; specialized behavior is grouped under More options so a simple alert remains quick to set up.</p>
+  </div>
+  <div class="pm-control-path" role="list">
+    <article class="pm-control-card" role="listitem">
+      <span>1 · Start</span>
+      <h3>Extension popup → Watch or auto-refresh this page</h3>
+      <p>Open the page you care about, choose this row and allow access to that site. <b>Alt+Shift+W</b> opens the same setup; <b>Alt+Shift+R</b> starts or stops plain refresh with your last interval.</p>
+    </article>
+    <article class="pm-control-card" role="listitem">
+      <span>2 · Configure</span>
+      <h3>Trigger → Choose when to check → Response</h3>
+      <p>Pick the signal, interval and outcome. Open <b>More options</b> for live or tab-closed checks, reload style, time windows, timer position, redirect/CAPTCHA/error policies, page actions and auto-start.</p>
+    </article>
+    <article class="pm-control-card" role="listitem">
+      <span>3 · Control this page</span>
+      <h3>Countdown pill → Restart, Pause or Stop</h3>
+      <p>Place the timer in any corner. Restart after you change the page yourself, pause while you work, or stop the rule without reopening its setup.</p>
+    </article>
+    <article class="pm-control-card" role="listitem">
+      <span>4 · Manage all rules</span>
+      <h3>Extension popup → Monitors</h3>
+      <p>Review active and paused monitors, next and last checks, counts and last numeric values. Restart, pause, resume or stop them, and manage auto-start rules, keyword templates and recent outcomes.</p>
+    </article>
+  </div>
+  <p class="support-guide-link"><a href="help.html#watch">Follow the full setup recipes and choosing guide →</a></p>
 </section>
 
 <section class="block">
   <div class="section-head">
-    <span class="kicker">What it can watch</span>
-    <h2>Words, areas and the button after</h2>
+    <span class="kicker">Target the signal, not the noise</span>
+    <h2>Watch the whole page—or one meaningful part</h2>
+    <p>Simple rules take seconds. Selectors, patterns and scripts are available when a changing page needs more precision.</p>
   </div>
   <div class="cases">
-    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><h3>Text that appears</h3><p>"In stock", "Book now", "Results declared". Limit it to one part of the page if the words appear elsewhere too.</p></article>
-    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></span><h3>Text that disappears</h3><p>"Sold out", "No slots available", "Coming soon". It rings when the words are gone.</p></article>
-    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><h3>Any change in an area</h3><p>Click a price, a queue number, a list of listings or a status, and it rings when anything there changes.</p></article>
-    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9l5 12 1.8-5.2L21 14z"/><path d="M7.2 2.2 8 5.1M5.1 8l-2.9-.8M14 4.1 12 6M6 12l-1.9 2"/></svg></span><h3>Press a button when found</h3><p>Add to cart, Book, Register: Submit Later presses the button you picked, once, as soon as it shows up.</p></article>
+    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><h3>Text that appears</h3><p>“In stock”, “Book now”, “Results declared”. Limit matching to one part of the page when the same words appear elsewhere.</p></article>
+    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></span><h3>Text that disappears</h3><p>“Sold out”, “No slots available”, “Pending”. The condition is met as soon as those words are no longer present.</p></article>
+    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><h3>A selected area changes</h3><p>Pick a price cell, queue number, listing feed or status panel. Unrelated banners and navigation stay out of the comparison.</p></article>
+    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9l5 12 1.8-5.2L21 14z"/><path d="M7.2 2.2 8 5.1M5.1 8l-2.9-.8M14 4.1 12 6M6 12l-1.9 2"/></svg></span><h3>A chosen action follows</h3><p>For low-risk workflows, pick a specific button or page action to run once the trigger is met. You remain in control of what is selected.</p></article>
   </div>
 </section>
 
-<section class="block">
+<section class="block" id="capabilities">
   <div class="section-head">
-    <span class="kicker">Power features</span>
-    <h2>Everything an auto-refresh extension does, and more</h2>
+    <span class="kicker">Capabilities</span>
+    <h2>Powerful when needed. Quiet when not.</h2>
+    <p>Start with text and a timer. Open the advanced controls only when the page or workflow calls for them.</p>
   </div>
-  <div class="faq">
-    <details open><summary>Auto-refresh, free</summary><p>Every second to every hour, a random time in a range, start at a set time, only between set hours on chosen days, stop after N reloads or when you use the page. Hard refresh, and "never resubmit a form". <b>Alt+Shift+R</b> starts or stops it.</p></details>
-    <details><summary>Smarter matching</summary><p>Several keywords (any or all), regular expressions, CSS selectors or XPath, in the visible text or the page source, limited to one area if you like. Save sets as templates. <b>Write it with AI</b> writes the selector or pattern from a description (5 a day free, 50 with Pro).</p></details>
-    <details><summary>Alerts anywhere</summary><p>An email to your account address, or a webhook to Discord, Slack, Telegram or your own URL: 10 of each a day on a free account, 200 with Pro.</p></details>
-    <details><summary>Live, background and automatic</summary><p>Check the moment the page changes without reloading, keep checking with the tab closed (it opens the page in the background), or start by itself on pages that match an address pattern.</p></details>
-    <details><summary>Page actions and scripts</summary><p>Ready-made actions: scroll down, click "Load more", close cookie banners, expand sections, keep the session alive. With Pro, add your own JavaScript.</p></details>
-    <details><summary>Sync and profiles</summary><p>Your settings, templates, auto-start rules and profiles on all your computers (3 free, 10 with Pro). Contacts, flows and messages stay on each computer.</p></details>
+  <div class="pm-matrix">
+    <article class="pm-capability">
+      <div class="pm-capability-head"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Trigger &amp; target</h3></div>
+      <ul class="pm-feature-list">
+        <li>Appears, disappears or changes</li><li>Above, below, equal or between</li><li>Crosses above or below a number</li><li>Confirm across consecutive checks</li><li>Several keywords: any or all</li><li>Pick one visible area</li><li>Visible text or page source</li><li>Regular expressions</li><li>CSS selectors and XPath</li><li>Reusable keyword templates</li><li>AI-assisted selector or pattern</li><li>Common currency and number formats</li>
+      </ul>
+    </article>
+    <article class="pm-capability">
+      <div class="pm-capability-head"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Checking &amp; timing</h3></div>
+      <ul class="pm-feature-list">
+        <li>Presets from 1 second to 1 hour</li><li>Custom intervals up to 24 hours</li><li>Random interval or range</li><li>Start at a chosen time</li><li>Selected hours and weekdays</li><li>One-click weekday market hours</li><li>Stop after time or check count</li><li>Live mode without reloads</li><li>Normal or hard refresh</li><li>Never resubmit a form</li><li>Post-load checking delay</li><li>Background checks with the tab closed</li>
+      </ul>
+    </article>
+    <article class="pm-capability">
+      <div class="pm-capability-head"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><h3>Response &amp; delivery</h3></div>
+      <ul class="pm-feature-list">
+        <li>Chime and desktop notification</li><li>Focus the relevant tab</li><li>Highlight the matched area</li><li>Read the alert aloud</li><li>Custom message with placeholders</li><li>Email to your account</li><li>Discord, Slack or Telegram webhook</li><li>Your own HTTPS webhook</li><li>Send a test alert first</li><li>Press one chosen button</li><li>Run a saved Action Flow</li><li>Cooldown between repeat alerts</li><li>Keep watching after a match</li><li>Run actions before or after checks</li>
+      </ul>
+    </article>
+    <article class="pm-capability">
+      <div class="pm-capability-head"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 5 3.4 8.5 8 9 4.6-.5 8-4 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Control &amp; resilience</h3></div>
+      <ul class="pm-feature-list">
+        <li>Monitor manager with pause/resume</li><li>Restart, pause or stop on interaction</li><li>Pause, continue or stop on CAPTCHA</li><li>Choose behavior for repeated errors</li><li>Stay on or follow a redirect</li><li>Countdown in any page corner</li><li>Ready-made page actions</li><li>Custom JavaScript with Pro</li><li>Synced settings and profiles</li><li>Saved templates and auto-start rules</li><li>Up to 20 active monitors</li><li>Alt+Shift+R start or stop</li>
+      </ul>
+    </article>
   </div>
 </section>
 
-<section class="block">
+<section class="block" id="scenarios">
+  <div class="pm-focus">
+    <div class="pm-focus-copy">
+      <span class="kicker">Intraday monitoring</span>
+      <h2>Watch the dashboard without staring at it.</h2>
+      <p>Select the quote, signal label, order-status message or watchlist row that matters. Check only during your chosen market hours, then ring and bring the page forward when a number crosses your threshold or the selected area changes.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Limit a watch to selected weekdays and a time window</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Compare a number above, below, between or as it crosses a threshold</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Keep the response human-reviewed with a chime, notification and focused tab</span></li>
+      </ul>
+    </div>
+    <div class="pm-console" role="img" aria-label="Example intraday monitoring rule: watch a selected price every five seconds on weekdays during market hours, then ring and focus the tab when it crosses above 2,500 rupees">
+      <div class="pm-console-head"><b>Market dashboard watch</b><span class="pm-live">MONITORING</span></div>
+      <div class="pm-console-grid">
+        <div class="pm-console-field wide"><span>Target</span><b>Selected quote cell · RELIANCE</b></div>
+        <div class="pm-console-field"><span>Condition</span><b>Crosses above</b></div>
+        <div class="pm-console-field"><span>Threshold</span><b>₹2,500.00</b></div>
+        <div class="pm-console-field"><span>Check</span><b>Every 5 seconds</b></div>
+        <div class="pm-console-field"><span>Days</span><b>Monday–Friday</b></div>
+        <div class="pm-console-field"><span>Window</span><b>09:15–15:30</b></div>
+        <div class="pm-console-field"><span>Response</span><b>Chime + focus tab</b></div>
+      </div>
+      <div class="pm-console-rule"><b>When</b> the selected quote crosses above ₹2,500, <b>ring</b>, highlight the value and focus this tab. Continue watching for the next crossing.</div>
+      <div class="pm-console-status"><span>Next check 00:04</span><span>12 checks</span><span>Last change 10:42:18</span></div>
+    </div>
+  </div>
+  <aside class="pm-safety" aria-label="Financial workflow safety note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 9v5M12 18h.01"/></svg>
+    <div><h3>Alerts support decisions; they do not make them.</h3><p>Page content, network delays and browser throttling can affect timing. Submit Later is not market data, investment advice or guaranteed execution. For trading, payment and other consequential actions, use ring/focus and review the current page yourself—do not select an order or payment button as an automatic response.</p></div>
+  </aside>
+
+  <div class="section-head pm-secondary-head">
+    <span class="kicker">Beyond markets</span>
+    <h2>One monitoring model, many changing pages</h2>
+    <p>The same three-part rule adapts to availability, operations, listings and status workflows.</p>
+  </div>
+  <div class="pm-scenarios">
+    <article class="pm-scenario"><span class="pm-scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><h3>Stock &amp; limited releases</h3><p>Watch a product status or chosen variant while you work in another tab.</p><div class="pm-example"><span>Example trigger</span>“Out of stock” disappears → ring and focus</div></article>
+    <article class="pm-scenario"><span class="pm-scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h3>Appointments &amp; bookings</h3><p>Monitor visa, passport, doctor or driving-test availability during useful hours.</p><div class="pm-example"><span>Example trigger</span>“No appointments” disappears → email + chime</div></article>
+    <article class="pm-scenario"><span class="pm-scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><h3>Operations dashboards</h3><p>Follow deployment state, job status, inventory counters or service health.</p><div class="pm-example"><span>Example trigger</span>Selected status changes → Slack webhook</div></article>
+    <article class="pm-scenario"><span class="pm-scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><h3>Results &amp; admissions</h3><p>Wait for a result notice, merit list, seat allocation or application decision.</p><div class="pm-example"><span>Example trigger</span>“Results declared” appears → notify + highlight</div></article>
+    <article class="pm-scenario"><span class="pm-scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><h3>Prices &amp; auctions</h3><p>Track a selected price, bid panel or offer area without comparing the whole page.</p><div class="pm-example"><span>Example trigger</span>Price crosses below your threshold → ring + continue</div></article>
+    <article class="pm-scenario"><span class="pm-scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><h3>Listings &amp; support queues</h3><p>Watch search results, rentals, job posts, support tickets or a changing queue.</p><div class="pm-example"><span>Example trigger</span>Results list changes → focus the tab</div></article>
+  </div>
+  <p class="good-to-know"><b>Respect the page:</b> choose a reasonable interval and follow the site's terms. Pause and alert is the safe default for a CAPTCHA, slowdown or repeated error; you can instead continue or stop. Submit Later never solves CAPTCHAs or works around access controls.</p>
+</section>
+
+<section class="block" id="privacy-reliability">
   <div class="section-head">
-    <span class="kicker">Ideas</span>
-    <h2>What people watch</h2>
+    <span class="kicker">Privacy &amp; reliability</span>
+    <h2>Clear about what stays local—and what does not</h2>
+    <p>Monitoring needs access to the page you choose. Submit Later limits that access to the job you configure and explains when an optional service sends data away from your device.</p>
   </div>
-  <div class="cases">
-    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><h3>Back in stock</h3><p>Shoes, consoles, limited drops: hear it before they sell out again.</p></article>
-    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h3>Appointment slots</h3><p>Visa, passport, doctor or driving-test slots that open without warning.</p></article>
-    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><h3>Price changes</h3><p>Watch the price area and get rung when it drops.</p></article>
-    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><h3>Results and admission lists</h3><p>Exam results, merit lists and seat allocations, the minute they go up.</p></article>
-    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><h3>New job or rental listings</h3><p>Watch a search results list and hear about new posts first.</p></article>
-    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span><h3>Ticket sales</h3><p>Wait for "Buy tickets" to appear, then have it pressed for you.</p></article>
-    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/></svg></span><h3>Order and application status</h3><p>"Approved", "Shipped", "Ready for pickup": stop refreshing by hand.</p></article>
-    <article class="case"><span class="case-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><h3>Dashboards and queues</h3><p>A build turning green, a queue number reaching yours, a counter changing.</p></article>
+  <div class="pm-privacy-grid">
+    <article class="pm-privacy-card"><span>On your device</span><h3>Page matching stays in Chrome</h3><p>The extension reads the watched page in your browser and keeps a short fingerprint locally for comparison. Your page content is not uploaded to Submit Later for ordinary matching.</p></article>
+    <article class="pm-privacy-card"><span>Only when chosen</span><h3>Alerts and AI are explicit</h3><p>Email and webhook alerts send a short alert, page title and address for delivery. “Write it with AI” sends your description and a limited part of the page HTML only when you click it.</p></article>
+    <article class="pm-privacy-card"><span>Built-in limits</span><h3>Your browser and the site still matter</h3><p>Chrome must be running and the computer awake. Checks follow your restart, pause or stop interaction policy and your pause, continue or stop policy for CAPTCHAs and repeated errors. A changing site can still delay or prevent a result.</p></article>
   </div>
-  <p class="good-to-know"><b>Good to know:</b> keep the watched tab open, Chrome running and the computer awake. Checks wait while you're typing in that tab. If a site shows a CAPTCHA, asks you to slow down or keeps showing an error, the watch pauses and rings you; it never solves CAPTCHAs or works around a site's rules.</p>
+  <p class="pm-privacy-foot">Read the exact data handling details in the <a href="privacy.html">privacy policy</a>, or learn how permissions work in the <a href="help.html#watch">Page Monitor guide</a>.</p>
 </section>
 
 <section class="block">
@@ -158,25 +287,26 @@
   </div>
 </section>
 
-<section class="block">
+<section class="block" id="questions">
   <div class="section-head"><span class="kicker">FAQ</span><h2>Watching questions</h2></div>
   <div class="faq">
-    <details open><summary>How often can it check?</summary><p>Every second to every hour in an open tab (at most once a minute with the tab closed). Tick <b>Vary the timing a little</b> to spread the checks between 70% and 130% of that, so they look less regular. Chrome versions before 120 check at most once a minute.</p></details>
-    <details><summary>Does the tab need to stay open?</summary><p>Yes. A watch reloads and reads the tab you started it in. Keep Chrome running and the computer awake; you can use other tabs meanwhile. Closing the tab or restarting Chrome stops the watch.</p></details>
+    <details open><summary>How often can it check?</summary><p>In an open tab, quick presets run from every second to every hour, and a custom interval can be as long as 24 hours. With the tab closed, checks run at most once a minute. Tick <b>Vary the timing a little</b> to spread checks between 70% and 130% of the interval. Chrome versions before 120 check at most once a minute.</p></details>
+    <details><summary>Does the tab need to stay open?</summary><p>For an ordinary watch, yes: it reads the tab where you started it. Background checking can reopen the page at a slower minimum interval when you enable that option. Either way, keep Chrome running and the computer awake.</p></details>
     <details><summary>Will it reload while I'm typing?</summary><p>No. A check waits if you typed or clicked in that tab in the last 20 seconds, or if a field there has text in it. It also never reloads a tab that has a button press scheduled.</p></details>
     <details><summary>What if the page updates by itself?</summary><p>Open <b>More options</b> and choose <b>Don't reload</b>. Submit Later then just reads the page on each check. <b>Hard refresh</b> does the opposite and skips the browser's cache.</p></details>
     <details><summary>Can it keep watching after it rings?</summary><p>Yes. Tick <b>Keep watching after it happens</b>, and it rings again on each new change. Stop it any time from the bar on the page or the extension popup.</p></details>
-    <details><summary>What about CAPTCHAs and "slow down" pages?</summary><p>The watch pauses and rings you. Solve it or wait, then resume from the page bar or the popup. Submit Later never solves CAPTCHAs.</p></details>
+    <details><summary>Can it place a trade when a value changes?</summary><p>Page Monitor can detect a selected number above, below, between or crossing a threshold, require consecutive matching checks and apply a cooldown before alerting again. For financial workflows, use chime, notification, voice and focus so you can review the live page yourself. Browser and network timing are not guaranteed, and an order or payment button should not be selected as an automatic response.</p></details>
+    <details><summary>What about CAPTCHAs and "slow down" pages?</summary><p><b>Pause and alert</b> is the safe default. You can choose to continue checking or stop instead. Submit Later never solves a CAPTCHA or bypasses a site's access controls.</p></details>
     <details><summary>How much does it cost?</summary><p>Starting a watch uses one schedule: one of your 12 guest tries, or one of the free plan's monthly schedules. Button Scheduler Pro includes unlimited watches. The checks themselves are always free. See <a href="pricing.html">pricing</a>.</p></details>
-    <details><summary>Is anything sent to Submit Later?</summary><p>No. The page is read in your browser, and only a short fingerprint of the text is kept on your computer to compare with next time. See the <a href="privacy.html">privacy policy</a>.</p></details>
+    <details><summary>Is anything sent to Submit Later?</summary><p>Ordinary page matching happens in your browser, where a short fingerprint is kept for comparison. If you choose email or webhook delivery, the alert text, page title and address are sent for delivery. If you click <b>Write it with AI</b>, your description and a limited part of the page HTML are sent to create the suggestion. See the <a href="privacy.html">privacy policy</a>.</p></details>
     <details><summary>How is this different from an auto-refresh extension?</summary><p>It refreshes too, but it is built around what happens next: it rings you with the spot highlighted, can press the button for you with a real click, pauses on CAPTCHAs, and sits alongside scheduled presses, reminders, WhatsApp scheduling and Action Flows in one extension.</p></details>
   </div>
 </section>
 
 <section class="install-band">
   <div>
-    <h2>Stop refreshing by hand</h2>
-    <p>Try it without signing up: your first watches use the 12 guest tries, and the checks are free.</p>
+    <h2>Turn the page into a rule</h2>
+    <p>Try Page Monitor without signing up: starting a watch uses one of the 12 guest tries, and its checks are free.</p>
   </div>
   <a class="btn lg install" href="https://chromewebstore.google.com/detail/ofhnlgiipkjicedfmkeppphhjodjbohc?utm_source=watch-page" data-store-link>Try it in Chrome</a>
 </section>
@@ -186,11 +316,11 @@
   <div class="wrap foot-grid">
     <div>
       <a class="brand" href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Submit Later</a>
-      <p>Practical scheduling tools for browser actions, managed form response windows and webhooks—one account, with separate plans for each product.</p>
+      <p>Practical tools for page monitoring, browser actions, managed form response windows and scheduled webhooks.</p>
     </div>
     <div>
       <h4>Product</h4>
-      <a href="index.html#features">Features</a><a href="whatsapp-scheduler.html">WhatsApp scheduler</a><a href="page-watcher.html">Page watcher</a><a href="pricing.html">Pricing</a><a href="help.html">User guide</a><a href="signup.html">Create free account</a><a href="login.html">Log in</a><a href="https://chromewebstore.google.com/detail/ofhnlgiipkjicedfmkeppphhjodjbohc?utm_source=website" data-store-link>Chrome Web Store</a>
+      <a href="index.html#features">Features</a><a href="page-watcher.html">Page Monitor</a><a href="whatsapp-scheduler.html">WhatsApp scheduler</a><a href="pricing.html">Pricing</a><a href="help.html">User guide</a><a href="signup.html">Create free account</a><a href="login.html">Log in</a><a href="https://chromewebstore.google.com/detail/ofhnlgiipkjicedfmkeppphhjodjbohc?utm_source=website" data-store-link>Chrome Web Store</a>
     </div>
     <div>
       <h4>Legal</h4>

@@ -14,13 +14,13 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Submit Later | Schedule Browser Actions, Timed Forms and Webhooks</title>
-<meta name="description" content="Schedule browser actions and HTTPS webhooks, or connect Google Forms for managed response windows, question editing, branded pages and website embeds.">
+<title>Submit Later | Page Monitoring, Browser Actions, Forms and Webhooks</title>
+<meta name="description" content="Monitor changing pages, schedule browser actions and HTTPS webhooks, or connect Google Forms for managed response windows, question editing, branded pages and website embeds.">
 <link rel="canonical" href="https://submitlater.co.in/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Submit Later">
-<meta property="og:title" content="Submit Later | Scheduling Tools for the Web">
-<meta property="og:description" content="Schedule browser actions and webhooks, or manage when a connected Google Form accepts responses.">
+<meta property="og:title" content="Submit Later | Monitoring and Scheduling Tools for the Web">
+<meta property="og:description" content="Monitor changing pages, schedule browser actions and webhooks, or manage when a connected Google Form accepts responses.">
 <meta property="og:url" content="https://submitlater.co.in/">
 <meta property="og:image" content="https://submitlater.co.in/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,8 +28,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
-<script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=20261112-social2">
+<script src="theme.js?v=20261125-white"></script>
+<link rel="stylesheet" href="style.css?v=20261125-white">
 <style>
 /* ── Unslop overrides ────────────────────────────────────────────────────
    Passes: color · type · icons · motion · details
@@ -54,15 +54,15 @@
 /* 5. Features gradient wash: remove */
 #features::before{background:none}
 
-/* 6. Install band: flat accent, no decorative orb */
-.install-band{background:var(--accent);box-shadow:0 20px 48px color-mix(in srgb,var(--accent) 28%,transparent)}
+/* 6. Install band: quiet product surface, no decorative orb */
+.install-band{color:var(--fg);background:var(--bg-2);border:1px solid var(--line);box-shadow:none}
 .install-band::after{display:none}
 
 /* 7. Button sweep shimmer: remove */
 .btn::after{display:none}
 
-/* 8. PRO badge: solid accent, real radius */
-.pro-badge{background:var(--accent);border-radius:6px;font-weight:600;letter-spacing:.01em}
+/* 8. PRO badge: restrained accent */
+.pro-badge{color:var(--accent);background:var(--info);border-radius:6px;font-weight:600;letter-spacing:.01em}
 
 /* 9. Logo mark: flat accent */
 .logo{background:var(--accent);box-shadow:none}
@@ -84,9 +84,9 @@
 .case-ic{background:var(--soft);color:var(--muted);font-size:0;display:grid;place-items:center}
 .case-ic svg{width:20px;height:20px}
 
-/* 15. Case-btn: sentence-case label, real radius on action pill */
+/* 15. Case-btn: sentence-case label, quiet action tag */
 .case-btn span{text-transform:none;letter-spacing:0;font-weight:500}
-.case-btn b{border-radius:8px;background:var(--accent);letter-spacing:0}
+.case-btn b{border-radius:8px;color:var(--accent);background:var(--info);letter-spacing:0}
 
 /* 16. Mock-ui: flat card, no gradient surface */
 .mock-ui{background:var(--card)}
@@ -95,9 +95,9 @@
 .mui-head{background:var(--accent)}
 .mui-btn{background:var(--accent)}
 
-/* 18. Gradient icon containers → single tones */
-.g1{background:#0ea5e9}.g2{background:var(--accent)}.g3{background:#8b5cf6}
-.g4{background:#059669}.g5{background:#d97706}.g-wa{background:#22c55e}
+/* 18. Gradient icon containers → quiet tonal surfaces */
+.g1{color:#0284c7;background:color-mix(in srgb,#0284c7 11%,var(--card))}.g2{color:var(--accent);background:var(--info)}.g3{color:#7c3aed;background:color-mix(in srgb,#7c3aed 10%,var(--card))}
+.g4{color:#059669;background:color-mix(in srgb,#059669 10%,var(--card))}.g5{color:#b45309;background:color-mix(in srgb,#d97706 10%,var(--card))}.g-wa{color:#128c7e;background:color-mix(in srgb,#10b981 10%,var(--card))}
 
 /* 19. Flows mock card decorative blobs: remove */
 .flows-mock::before,.flows-mock::after{display:none}
@@ -118,7 +118,7 @@
 /* 23. Step counter: very light so it doesn't compete with content */
 .step::after{color:var(--line)}
 </style>
-<script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Submit Later","applicationCategory":"BusinessApplication","operatingSystem":"Web, Google Chrome","description":"Scheduling tools for browser actions, managed Google Form response windows and HTTPS webhooks.","url":"https://submitlater.co.in/","downloadUrl":"https://chromewebstore.google.com/detail/ofhnlgiipkjicedfmkeppphhjodjbohc","sameAs":["https://x.com/submitlater_","https://www.instagram.com/submitlater.review/"]}</script>
+<script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Submit Later","applicationCategory":"BusinessApplication","operatingSystem":"Web, Google Chrome","description":"Page monitoring and scheduling tools for browser actions, managed Google Form response windows and HTTPS webhooks.","url":"https://submitlater.co.in/","downloadUrl":"https://chromewebstore.google.com/detail/ofhnlgiipkjicedfmkeppphhjodjbohc","sameAs":["https://x.com/submitlater_","https://www.instagram.com/submitlater.review/"]}</script>
 </head>
 <body>
 <header class="top">
@@ -126,6 +126,7 @@
     <a class="brand" href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Submit Later</a>
     <nav class="main-nav" id="main-nav" aria-label="Main">
       <a href="index.html#features">Features</a>
+      <a href="page-watcher.html">Page Monitor</a>
       <a href="whatsapp-scheduler.html">WhatsApp</a>
       <a href="index.html#uses">Use cases</a>
       <a href="pricing.html">Pricing</a>
@@ -151,12 +152,12 @@
   flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
   padding:8px 12px;border-radius:10px;cursor:pointer;font-family:inherit;
   font-size:12.5px;font-weight:500;white-space:nowrap;
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
-  color:rgba(255,255,255,.6);transition:background .15s,color .15s,border-color .15s;
+  background:var(--card);border:1px solid var(--line);
+  color:var(--muted);transition:background .15s,color .15s,border-color .15s;
   position:relative;overflow:hidden
 }
-.hc-tab:hover{background:rgba(255,255,255,.16);color:rgba(255,255,255,.9)}
-.hc-tab.hc-on{background:rgba(255,255,255,.92);color:#111;border-color:transparent}
+.hc-tab:hover{background:var(--soft);color:var(--fg)}
+.hc-tab.hc-on{background:var(--soft);color:var(--fg);border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
 .hc-prog{
   position:absolute;bottom:0;left:0;height:2px;
   background:#4f46e5;transform:scaleX(0);transform-origin:left
@@ -166,6 +167,11 @@
 .hc-slide{display:none}
 .hc-slide.hc-on{display:block;animation:hcin .3s ease}
 @keyframes hcin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+[data-hero="light"] .hc-tab{color:var(--muted);background:var(--card);border-color:var(--line)}
+[data-hero="light"] .hc-tab:hover{color:var(--fg);background:var(--soft)}
+[data-hero="light"] .hc-tab.hc-on{color:var(--fg);background:var(--soft)}
+@media(max-width:560px){.hc-tab{flex:1 1 calc(50% - 3px)}}
+@media(prefers-reduced-motion:reduce){.hc-tab.hc-on .hc-prog{animation:none}.hc-prog{display:none}.hc-slide.hc-on{animation:none}}
 
 /* Timed Forms slide content */
 .hcs-tf{background:#fff;border-radius:0 0 10px 10px;padding:24px 20px;font-family:inherit}
@@ -201,38 +207,53 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <a class="eyebrow" href="whatsapp-scheduler.html"><span>Schedule WhatsApp messages on PC</span><span class="tag">New</span></a>
-      <h1>Prepare it now.<br>Run it on schedule.</h1>
-      <p class="lead">Prepare the message, form or request now. Submit Later handles the timed action later—with focused tools for browser buttons, managed Google Form response windows and HTTPS webhooks.</p>
+      <a class="eyebrow" href="page-watcher.html"><span>Page Monitor 1.4 · Auto Refresh</span><span class="tag">Explore</span></a>
+      <h1>Set the rule.<br>Get back to your work.</h1>
+      <p class="lead">Schedule a browser action—or watch text, a selected area or a number and return only when the condition matters. Submit Later can alert you, focus the tab or run the response you chose. Web tools handle timed forms and HTTPS webhooks.</p>
       <div class="cta-row">
         <a class="btn light lg" href="signup.html">Sign up free</a>
         <a class="btn ghost lg install" href="https://chromewebstore.google.com/detail/ofhnlgiipkjicedfmkeppphhjodjbohc?utm_source=website" data-store-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Add Chrome extension</a>
       </div>
-      <p class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>One account · three focused tools</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Product-specific plans</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No automatic renewal</span></p>
+      <p class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Page matching stays local</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Checks are free</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No automatic renewal</span></p>
       <p class="mobile-note">Submit Later is a Chrome extension for computers. Open this page on your laptop or desktop to install it.</p>
     </div>
     <div class="hero-visual hero-carousel" id="demo">
       <!-- Tool selector tabs -->
-      <div class="hc-tabs" id="hc-tabs">
-        <button class="hc-tab hc-on" data-slide="0" type="button">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          Button Scheduler
+      <div class="hc-tabs" id="hc-tabs" role="tablist" aria-label="Submit Later tools">
+        <button class="hc-tab hc-on" id="hc-tab-monitor" data-slide="0" type="button" role="tab" aria-selected="true" aria-controls="hc-panel-monitor">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          Page Monitor
           <span class="hc-prog"></span>
         </button>
-        <button class="hc-tab" data-slide="1" type="button">
+        <button class="hc-tab" id="hc-tab-buttons" data-slide="1" type="button" role="tab" aria-selected="false" aria-controls="hc-panel-buttons" tabindex="-1">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Buttons
+          <span class="hc-prog"></span>
+        </button>
+        <button class="hc-tab" id="hc-tab-forms" data-slide="2" type="button" role="tab" aria-selected="false" aria-controls="hc-panel-forms" tabindex="-1">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
           Timed Forms
           <span class="hc-prog"></span>
         </button>
-        <button class="hc-tab" data-slide="2" type="button">
+        <button class="hc-tab" id="hc-tab-webhooks" data-slide="3" type="button" role="tab" aria-selected="false" aria-controls="hc-panel-webhooks" tabindex="-1">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l3 6 4-12 3 6h2"/></svg>
           Webhooks
           <span class="hc-prog"></span>
         </button>
       </div>
 
-      <!-- Slide 1: Button Scheduler -->
-      <div class="hc-slide hc-on" data-slide="0">
+      <!-- Slide 1: Page Monitor -->
+      <div class="hc-slide hc-on" id="hc-panel-monitor" data-slide="0" role="tabpanel" aria-labelledby="hc-tab-monitor">
+        <div class="browser">
+          <div class="browser-bar"><i></i><i></i><i></i><span>Monitoring a changing product page</span></div>
+          <img src="watch-demo.gif" width="960" height="600" alt="Animated demo: Submit Later watches a sold-out product page, checks every minute and highlights In stock when it appears.">
+        </div>
+        <div class="float-card float-a"><span class="ok-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Condition met: “In stock”</b><small>Highlighted · chime · tab focused</small></span></div>
+        <div class="float-card float-b"><span class="mui-tag">Numeric rule</span><span><b>Below $100</b><small>2 confirmations · 10 min cooldown</small></span></div>
+      </div>
+
+      <!-- Slide 2: Button Scheduler -->
+      <div class="hc-slide" id="hc-panel-buttons" data-slide="1" role="tabpanel" aria-labelledby="hc-tab-buttons" hidden>
         <div class="browser">
           <div class="browser-bar"><i></i><i></i><i></i><span>Submit Later in action</span></div>
           <img src="how-it-works.gif" data-gif-light="how-it-works.gif" data-gif-dark="how-it-works.gif" width="960" height="600" alt="Animated demo: an email is written, the Send button is picked with Submit Later, Tomorrow 9 AM is chosen, and the next morning it's pressed on time and a notification confirms it.">
@@ -241,8 +262,8 @@
         <div class="float-card float-b"><span class="mui-tag">↻ Every weekday</span><span><b>Join now</b><small>10:00 AM · Team stand-up</small></span></div>
       </div>
 
-      <!-- Slide 2: Timed Forms -->
-      <div class="hc-slide" data-slide="1">
+      <!-- Slide 3: Timed Forms -->
+      <div class="hc-slide" id="hc-panel-forms" data-slide="2" role="tabpanel" aria-labelledby="hc-tab-forms" hidden>
         <div class="browser">
           <div class="browser-bar"><i></i><i></i><i></i><span>api.submitlater.co.in/f/mba26</span></div>
           <div class="hcs-tf">
@@ -270,8 +291,8 @@
         <div class="float-card float-a"><span class="ok-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Countdown live</b><small>Shared link opens on schedule</small></span></div>
       </div>
 
-      <!-- Slide 3: Webhook Scheduler -->
-      <div class="hc-slide" data-slide="2">
+      <!-- Slide 4: Webhook Scheduler -->
+      <div class="hc-slide" id="hc-panel-webhooks" data-slide="3" role="tabpanel" aria-labelledby="hc-tab-webhooks" hidden>
         <div class="browser">
           <div class="browser-bar" style="background:#0f0f17;border-color:rgba(255,255,255,.06)"><i></i><i></i><i></i><span style="color:rgba(255,255,255,.4)">submitlater.co.in · Webhook Scheduler</span></div>
           <div class="hcs-wh">
@@ -318,10 +339,10 @@
 </section>
 
 <div class="social-strip" role="region" aria-label="Product highlights">
-  <div class="sstrip-stat"><div class="sstrip-val">3</div><div class="sstrip-lbl">Purpose-built schedulers</div></div>
-  <div class="sstrip-stat"><div class="sstrip-val">Flexible</div><div class="sstrip-lbl">Straightforward pricing</div></div>
-  <div class="sstrip-stat"><div class="sstrip-val">1</div><div class="sstrip-lbl">Account across products</div></div>
-  <div class="sstrip-stat"><div class="sstrip-val">Prepaid</div><div class="sstrip-lbl">No automatic renewal</div></div>
+  <div class="sstrip-stat"><div class="sstrip-val">Numeric</div><div class="sstrip-lbl">Thresholds, ranges and crossings</div></div>
+  <div class="sstrip-stat"><div class="sstrip-val">24 hours</div><div class="sstrip-lbl">Maximum custom interval</div></div>
+  <div class="sstrip-stat"><div class="sstrip-val">20</div><div class="sstrip-lbl">Active monitors and refreshes</div></div>
+  <div class="sstrip-stat"><div class="sstrip-val">Local</div><div class="sstrip-lbl">Page matching in your browser</div></div>
 </div>
 
 <section class="logos" aria-label="Works with">
@@ -334,22 +355,22 @@
 <section class="block" id="suite">
   <div class="section-head">
     <span class="kicker">The full suite</span>
-    <h2>One place for three kinds of timing.</h2>
-    <p>Use the Chrome extension for browser actions, Timed Forms for managed Google Form response windows, and Webhook Scheduler for server-side requests. Each product has its own plan, so you pay only for what you use.</p>
+    <h2>One place for scheduled work—and changing pages.</h2>
+    <p>Use the Chrome extension to monitor pages and schedule browser actions, Timed Forms for managed Google Form response windows, and Webhook Scheduler for server-side requests. Each product has its own plan, so you pay only for what you use.</p>
   </div>
   <div class="suite-cards">
 
     <div class="suite-card sc-ext">
       <div class="sc-tag">Extension · Free</div>
       <div class="sc-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-      <h3>Button Scheduler</h3>
-      <p>Try twelve schedules without signing up: button presses, WhatsApp messages, repeats and Action Flows. Record a task, review its steps and choose when to run it.</p>
+      <h3>Browser Scheduler &amp; Page Monitor</h3>
+      <p>Monitor a page for a meaningful change, schedule a button press or WhatsApp message, and turn repeatable browser work into a reviewed Action Flow.</p>
       <ul class="ticks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Works on Gmail, WhatsApp Web, Google Forms, Zoom and almost any site</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>5 free schedules a month; paid access from <span data-plan-price="monthly">Loading…</span>/month</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Record and replay Action Flows, repeat button presses, or schedule WhatsApp messages</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Watch text, a selected area or a number threshold, then ring, focus, speak, alert or run a saved Action Flow</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Use live or background checks, market-hour windows, confirmations, cooldowns and safe interaction/error policies</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Manage active work, auto-start rules, templates and recent outcomes from one Monitors dashboard</span></li>
       </ul>
-      <a class="btn primary" href="https://chromewebstore.google.com/detail/ofhnlgiipkjicedfmkeppphhjodjbohc?utm_source=website" data-store-link>Add to Chrome free <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="automation-links"><a class="btn primary" href="https://chromewebstore.google.com/detail/ofhnlgiipkjicedfmkeppphhjodjbohc?utm_source=website" data-store-link>Add to Chrome free</a><a class="btn alt" href="page-watcher.html">Explore Page Monitor</a></div>
     </div>
 
     <div class="suite-card sc-forms">
@@ -567,16 +588,16 @@
 
   <div class="spot">
     <div class="spot-text">
-      <span class="new-badge">New</span>
-      <h3>Watch a page for changes</h3>
-      <p>Waiting for a restock, a free appointment slot or a status change? Submit Later reloads the page for you and rings the moment your text appears, disappears or the part you picked changes.</p>
+      <span class="new-badge">Page Monitor</span>
+      <h3>Define the change that should bring you back</h3>
+      <p>Monitor a market dashboard, restock, appointment slot, operations panel or status page. Submit Later checks the text or area you choose and responds when your condition is met.</p>
       <ul class="ticks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Every second to every hour, a random range, set hours, or live without reloading. Plain auto-refresh is free</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Keywords, patterns, CSS or XPath, with email and webhook alerts, and "Write it with AI"</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Presets from every second to every hour, custom intervals up to 24 hours, random ranges, set hours, or live checking</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Text, numeric thresholds, patterns, CSS or XPath—with email and webhook alerts</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Rings you with the spot highlighted, or presses a button you picked</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Waits while you type, and pauses on CAPTCHAs instead of guessing</span></li>
       </ul>
-      <a class="btn primary" href="page-watcher.html">Learn about watching pages <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn primary" href="page-watcher.html">Explore Page Monitor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="spot-visual"><div class="shot"><img src="watch-demo.gif" width="960" height="600" loading="lazy" alt="Animated demo: on a sold-out product page, Submit Later is set to ring when 'In stock' appears. The page is reloaded every minute until it shows In stock, then an alert bar appears and the status is highlighted."></div></div>
   </div>
@@ -736,8 +757,8 @@
     <div class="feature"><span class="ic g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><div><b>Keeps your computer awake</b><p>While something is scheduled, your computer won't fall asleep and miss it. Free and Pro.</p></div></div>
     <div class="feature"><span class="ic g5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></span><div><b>A heads-up 10 minutes early</b><p>Signed out? Field empty? Page reloaded? You're warned while there's still time to fix it.</p></div></div>
     <div class="feature"><span class="ic g4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M22 6l-3-3"/></svg></span><div><b>Or just remind me</b><p>For buttons behind a CAPTCHA, OTP or payment: at the time you get a chime, a notification and the button highlighted, and you press it. Free and unlimited.</p></div></div>
-    <div class="feature"><span class="ic g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>Watch or auto-refresh a page</b><p>Back in stock, a slot opening, a status changing: it reloads the page every second to every hour and rings you, emails you, posts to Discord or Slack, or presses a button for you, when it happens. Plain auto-refresh is free. <a href="page-watcher.html">How it works</a>.</p></div></div>
-    <div class="feature"><span class="ic g4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><b>Private by design</b><p>What you schedule stays on your computer. It only works on the sites you choose. No tracking, no ads.</p></div></div>
+    <div class="feature"><span class="ic g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>Watch or auto-refresh a page</b><p>Track text, a selected area or a number above, below, between or crossing a threshold. Confirm it across several checks, add a cooldown, then ring, focus, speak, email, call a webhook or run a saved Action Flow. Presets run from one second to one hour; custom intervals reach 24 hours. <a href="page-watcher.html">Explore Page Monitor</a>.</p></div></div>
+    <div class="feature"><span class="ic g4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><b>Private by design</b><p>Page matching and schedules stay in your browser. Sync, alerts and AI are explicit features you control. No ads.</p></div></div>
   </div>
 </section>
 
@@ -781,8 +802,8 @@
     <details><summary>Is my data safe?</summary><p>Extension schedules, contacts and message content stay in your browser. Server-side products store the form or webhook configuration you ask us to run, along with operational records. See the <a href="privacy.html">privacy policy</a>.</p></details>
     <details><summary>I don't see Submit Later's notifications</summary><p>Submit Later tells you the result of each scheduled press with a Chrome notification, but your computer decides whether to show it. If you see nothing:<br><b>Mac:</b> System Settings → Notifications → <b>Google Chrome</b> → turn on <b>Allow notifications</b> and choose <b>Alerts</b> (so they stay until you click). Turn off <b>Focus / Do Not Disturb</b>.<br><b>Windows 11:</b> Settings → System → Notifications → turn on <b>Notifications</b> and <b>Google Chrome</b>, and turn off <b>Do not disturb</b>. <b>Windows 10:</b> Settings → System → Notifications &amp; actions → turn on Google Chrome, and turn off <b>Focus assist</b>.<br><b>Chrome:</b> keep Chrome open; notifications come from it. If you use several Chrome profiles, they show for the profile where Submit Later is installed.<br>You won't miss anything either way: every result is in the extension's popup under <b>Last result</b>.</p></details>
     <details><summary>Can it remind me instead of pressing?</summary><p>Yes. Choose <b>Remind me, I'll press it</b> in the scheduling box. At the time Submit Later plays a chime, shows a notification and highlights the button, and you press it yourself. It's made for buttons behind a CAPTCHA, OTP or payment. One-time reminders are free and unlimited; repeating ones are Pro.</p></details>
-    <details><summary>Can it auto-refresh a page?</summary><p>Yes, free. Click the Submit Later icon, choose <b>Watch or auto-refresh this page</b>, then <b>Just refresh</b>, and pick every second to every hour, a random range or set hours. <b>Alt+Shift+R</b> starts or stops it on any page. Refreshing waits while you type and can stop after a number of reloads.</p></details>
-    <details><summary>Can it tell me when a page changes?</summary><p>Yes. Open the page, click the Submit Later icon and choose <b>Watch or auto-refresh this page</b>. Wait for text to appear or disappear, or for any change in an area you pick, such as a price or a "Sold out" label. It checks every 30 seconds to every hour, waits while you're typing, and rings you or presses a button you chose when it happens. Starting a watch uses one schedule; the checks are free. <a href="help.html#watch">How it works</a>.</p></details>
+    <details><summary>Can it auto-refresh a page?</summary><p>Yes, free. Click the Submit Later icon, choose <b>Watch or auto-refresh this page</b>, then <b>Just refresh</b>. Pick a preset from every second to every hour, use a custom interval up to 24 hours, a random range or set hours. <b>Alt+Shift+R</b> starts or stops it on any page. Refreshing can restart, pause or stop when you interact and can stop after a number of reloads.</p></details>
+    <details><summary>Can it tell me when a page changes?</summary><p>Yes. Watch text appear or disappear, a selected area change, or a number move above, below, between or across a threshold. Use one-second-to-one-hour presets or a custom interval up to 24 hours, selected days and hours, confirmations and alert cooldowns. It can ring, focus the tab, read a message aloud, email, call a webhook, press a selected button or start a saved Action Flow. Interaction, CAPTCHA and repeated-error policies can restart, pause, continue or stop safely. Starting a watch uses one schedule; its checks are free. <a href="help.html#watch">How it works</a>.</p></details>
     <details><summary>What can't it do?</summary><p>It can't solve CAPTCHAs, sign in for you, or bypass a site's rules, and it won't send bulk messages. It presses buttons you could press yourself.</p></details>
   </div>
 </section>
@@ -800,11 +821,11 @@
   <div class="wrap foot-grid">
     <div>
       <a class="brand" href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Submit Later</a>
-      <p>Practical scheduling tools for browser actions, managed form response windows and webhooks—one account, with separate plans for each product.</p>
+      <p>Practical tools for page monitoring, browser actions, managed form response windows and scheduled webhooks.</p>
     </div>
     <div>
       <h4>Product</h4>
-      <a href="index.html#features">Features</a><a href="whatsapp-scheduler.html">WhatsApp scheduler</a><a href="page-watcher.html">Page watcher</a><a href="pricing.html">Pricing</a><a href="help.html">User guide</a><a href="signup.html">Create free account</a><a href="login.html">Log in</a><a href="https://chromewebstore.google.com/detail/ofhnlgiipkjicedfmkeppphhjodjbohc?utm_source=website" data-store-link>Chrome Web Store</a>
+      <a href="index.html#features">Features</a><a href="whatsapp-scheduler.html">WhatsApp scheduler</a><a href="page-watcher.html">Page Monitor</a><a href="pricing.html">Pricing</a><a href="help.html">User guide</a><a href="signup.html">Create free account</a><a href="login.html">Log in</a><a href="https://chromewebstore.google.com/detail/ofhnlgiipkjicedfmkeppphhjodjbohc?utm_source=website" data-store-link>Chrome Web Store</a>
     </div>
     <div>
       <h4>Legal</h4>
@@ -827,26 +848,51 @@
   var slides = document.querySelectorAll('#demo .hc-slide');
   if (!tabs.length) return;
   var cur = 0, timer;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function goTo(n) {
+  function scheduleNext() {
+    clearTimeout(timer);
+    if (!reduceMotion && !document.hidden && !document.querySelector('#demo:hover, #demo:focus-within')) {
+      timer = setTimeout(function(){ goTo(cur + 1); }, 5000);
+    }
+  }
+
+  function goTo(n, moveFocus) {
     var prev = cur;
     cur = ((n % tabs.length) + tabs.length) % tabs.length;
     tabs[prev].classList.remove('hc-on');
+    tabs[prev].setAttribute('aria-selected', 'false');
+    tabs[prev].tabIndex = -1;
     slides[prev].classList.remove('hc-on');
+    slides[prev].hidden = true;
     // Reset progress animation
     var pp = tabs[prev].querySelector('.hc-prog');
-    pp.style.animation = 'none'; pp.offsetWidth; pp.style.animation = '';
+    if (pp) { pp.style.animation = 'none'; pp.offsetWidth; pp.style.animation = ''; }
     tabs[cur].classList.add('hc-on');
+    tabs[cur].setAttribute('aria-selected', 'true');
+    tabs[cur].tabIndex = 0;
     slides[cur].classList.add('hc-on');
-    clearTimeout(timer);
-    timer = setTimeout(function(){ goTo(cur + 1); }, 5000);
+    slides[cur].hidden = false;
+    if (moveFocus) tabs[cur].focus();
+    scheduleNext();
   }
 
   tabs.forEach(function(t, i){
     t.addEventListener('click', function(){ goTo(i); });
+    t.addEventListener('keydown', function(event){
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); goTo(i + 1, true); }
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); goTo(i - 1, true); }
+      if (event.key === 'Home') { event.preventDefault(); goTo(0, true); }
+      if (event.key === 'End') { event.preventDefault(); goTo(tabs.length - 1, true); }
+    });
   });
 
-  timer = setTimeout(function(){ goTo(1); }, 5000);
+  document.getElementById('demo').addEventListener('mouseenter', function(){ clearTimeout(timer); });
+  document.getElementById('demo').addEventListener('mouseleave', scheduleNext);
+  document.getElementById('demo').addEventListener('focusin', function(){ clearTimeout(timer); });
+  document.getElementById('demo').addEventListener('focusout', scheduleNext);
+  document.addEventListener('visibilitychange', scheduleNext);
+  scheduleNext();
 
   // Countdown for Timed Forms slide
   var cdSecs = 167;

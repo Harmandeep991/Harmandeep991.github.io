@@ -36,10 +36,12 @@ var SLTheme = (() => {
     blush: { name: 'Blush', ink: '#500724', light: ['#be185d', '#db2777', '#fce7f3'], dark: ['#f9a8d4', '#fbcfe8', 'rgba(249,168,212,.12)'], brand: ['#db2777', '#ec4899'],
       hero: 'radial-gradient(60% 120% at 100% 0%, rgba(255,255,255,.85), transparent 60%), linear-gradient(135deg, #fdf2f8, #fce7f3 50%, #fbcfe8)', heroDark: 'radial-gradient(70% 130% at 100% 0%, rgba(249,168,212,.22), transparent 60%), linear-gradient(135deg, #831843, #be185d)' },
   };
-  const APPEARANCES = [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']];
+  const APPEARANCES = [['light', 'Light'], ['system', 'System'], ['dark', 'Dark']];
   const KEY = 'sl-site-theme';
   const media = matchMedia('(prefers-color-scheme: dark)');
-  let current = { theme: 'indigo', appearance: 'system' };
+  // First visits are intentionally white. A saved/account choice of System or
+  // Dark is still honoured; only the no-preference default is Light.
+  let current = { theme: 'indigo', appearance: 'light' };
   const listeners = [];
 
   function read() {
@@ -51,7 +53,7 @@ var SLTheme = (() => {
   }
 
   function valid(c) {
-    return { theme: THEMES[c?.theme] ? c.theme : 'indigo', appearance: ['system', 'light', 'dark'].includes(c?.appearance) ? c.appearance : 'system' };
+    return { theme: THEMES[c?.theme] ? c.theme : 'indigo', appearance: ['system', 'light', 'dark'].includes(c?.appearance) ? c.appearance : 'light' };
   }
 
   function apply(choice) {
