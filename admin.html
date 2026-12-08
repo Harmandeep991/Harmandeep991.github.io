@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="style.css?v=20261125-white">
 <link rel="stylesheet" href="auth.css">
 <link rel="stylesheet" href="dashboard.css?v=20261103-feature-guides">
-<link rel="stylesheet" href="admin.css?v=20261103-feature-guides">
+<link rel="stylesheet" href="admin.css?v=20261208-compliance-docs">
 </head>
 <body data-page="admin" class="dash-body">
 <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -158,6 +158,75 @@
 
     <section class="view" data-view="payments" hidden>
       <div class="view-head"><h1>Payments</h1><p>Every checkout (Cashfree or PayU). Re-check a pending or failed one if a customer says they paid.</p></div>
+      <details class="card adm-compliance" id="compliance-card">
+        <summary>
+          <span><b>Cashfree compliance documents</b><small>Generate proof of digital delivery, a business declaration and merged transaction invoices.</small></span>
+          <span class="badge-v off" id="c-ready-badge">Not prepared</span>
+        </summary>
+        <div class="adm-compliance-body">
+          <aside class="notice info">
+            Enter either Cashfree's numeric payment ID or Submit Later's <b>SL…</b> order ID. You can paste several IDs separated by spaces, commas or new lines. Documents are generated only from stored payment, entitlement and email evidence—missing facts are never invented.
+          </aside>
+
+          <section aria-labelledby="c-profile-title">
+            <div class="card-head"><div><h2 id="c-profile-title">1. Merchant declaration profile</h2><p>These details appear on declarations and invoices. They must match Cashfree KYC and tax records.</p></div></div>
+            <form id="c-profile" class="adm-compliance-profile">
+              <label>Legal merchant name<input name="legalName" maxlength="160" required autocomplete="organization"></label>
+              <label>Trading name<input name="tradeName" maxlength="100" value="Submit Later"></label>
+              <label>Cashfree Merchant ID<input name="merchantId" maxlength="100" required autocomplete="off"></label>
+              <label>Website<input name="website" type="url" maxlength="300" value="https://submitlater.co.in" required></label>
+              <label class="wide">Registered business address<textarea name="address" rows="3" maxlength="500" required autocomplete="street-address"></textarea></label>
+              <label>Support email<input name="supportEmail" type="email" maxlength="254" value="submitlater.review@gmail.com" required autocomplete="email"></label>
+              <label>Support phone<input name="supportPhone" type="tel" maxlength="40" autocomplete="tel"></label>
+              <label>Authorised signatory<input name="authorisedSignatory" maxlength="120" required autocomplete="name"></label>
+              <label>Designation<input name="designation" maxlength="100" placeholder="Proprietor / Director" required></label>
+              <label>Place of declaration<input name="place" maxlength="120" required></label>
+              <label>Invoice prefix<input name="invoicePrefix" maxlength="4" value="SL" pattern="[A-Za-z0-9]{1,4}" required><small>1–4 letters or numbers.</small></label>
+              <label>Next invoice sequence<input name="invoiceNextNumber" type="number" min="1" max="100000" step="1" value="1" required><small>Set this above invoices already issued. An exhausted series shows 100000; choose a new prefix to restart at 1.</small></label>
+              <label>GST registration
+                <select name="gstStatus" required>
+                  <option value="">Choose…</option>
+                  <option value="not_registered">Not GST-registered</option>
+                  <option value="registered">GST-registered</option>
+                </select>
+              </label>
+              <label class="c-gst-field" hidden>GSTIN<input name="gstin" maxlength="15" pattern="[0-9A-Za-z]{15}" autocomplete="off"></label>
+              <label class="c-gst-field" hidden>Seller state<input name="sellerState" maxlength="100" placeholder="Punjab"></label>
+              <label class="c-gst-field" hidden>Seller state code<input name="sellerStateCode" maxlength="4" inputmode="numeric" placeholder="03"></label>
+              <label class="c-gst-field" hidden>Default SAC<input name="sac" maxlength="8" inputmode="numeric" placeholder="Confirm with your accountant"></label>
+              <label class="c-gst-field" hidden>Default GST rate (%)<input name="defaultTaxRate" type="number" min="0" max="100" step="0.01" placeholder="18"></label>
+              <div class="wide adm-actions"><button class="btn sm soft" type="submit" id="c-save-profile">Save declaration profile</button><span class="muted" id="c-profile-status" role="status"></span></div>
+            </form>
+          </section>
+
+          <section aria-labelledby="c-transactions-title">
+            <div class="card-head"><div><h2 id="c-transactions-title">2. Transactions and evidence</h2><p>Use the exact IDs in Cashfree's clarification request. Invoice numbers are reserved only when you generate documents.</p></div></div>
+            <form id="c-lookup" class="adm-compliance-lookup">
+              <label for="c-identifiers">Transaction IDs</label>
+              <textarea id="c-identifiers" rows="3" placeholder="7032567342&#10;7175639117&#10;SL…" spellcheck="false" required></textarea>
+              <button class="btn sm primary" type="submit" id="c-load">Check transactions</button>
+            </form>
+            <p id="c-status" class="muted" role="status" aria-live="polite"></p>
+            <div id="c-warnings" class="adm-compliance-warnings" aria-live="polite" hidden></div>
+            <div class="table-wrap" id="c-preview-wrap" hidden><table id="c-preview"></table></div>
+            <div class="adm-actions" id="c-email-actions" hidden>
+              <button type="button" class="btn sm soft" id="c-send-email">Send/resend delivery confirmation</button>
+              <span class="muted small">This sends a real receipt and access-confirmation email to every customer in the checked transaction list.</span>
+            </div>
+          </section>
+
+          <section aria-labelledby="c-generate-title">
+            <div class="card-head"><div><h2 id="c-generate-title">3. Review and generate</h2><p>Cashfree provides three separate upload fields, so this creates three separate PDFs. Transaction invoices are merged into one file.</p></div></div>
+            <label class="adm-attest"><input type="checkbox" id="c-attest"> <span>I verified that these are genuine transactions, the customer received the stated digital access, and the merchant and tax details above are accurate. For any legacy-record warning, I also checked the displayed customer and product details against Cashfree.</span></label>
+            <div class="adm-compliance-actions">
+              <button type="button" class="btn sm primary" id="c-proof" disabled>Download proof of delivery PDF</button>
+              <button type="button" class="btn sm primary" id="c-declaration" disabled>Download business declaration PDF</button>
+              <button type="button" class="btn sm primary" id="c-invoices" disabled>Download merged invoices PDF</button>
+            </div>
+            <p class="muted small"><b>Sign the generated business declaration before uploading it.</b> Typed signatory details do not claim that it has already been signed. Generated documents contain customer and payment information; store and share them only for the Cashfree review. If GST-registered, have your accountant confirm the SAC, place of supply and tax treatment before submission.</p>
+          </section>
+        </div>
+      </details>
       <div class="adm-bar">
         <select id="p-status" aria-label="Status"><option value="">All</option><option value="success">Paid</option><option value="applying">Applying</option><option value="pending">Pending</option><option value="failed">Failed</option><option value="cancelled">Cancelled</option><option value="abandoned">Abandoned</option></select>
         <label>From <input id="p-from" type="date"></label><label>To <input id="p-to" type="date"></label>
@@ -208,6 +277,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="app.js?v=20261104-products"></script>
-<script src="admin.js?v=20261103-feature-guides"></script>
+<script src="admin.js?v=20261208-compliance-docs"></script>
 </body>
 </html>

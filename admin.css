@@ -65,3 +65,50 @@
 
 .adm-plan-features { margin: 12px 0 0; padding-left: 20px; color: var(--muted); font-size: 13px; line-height: 1.65; }
 .adm-actions > p { flex-basis: 100%; }
+
+/* Cashfree compliance-document generator. */
+.adm-compliance { padding: 0; overflow: hidden; }
+.adm-compliance > summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 20px; cursor: pointer; list-style: none; }
+.adm-compliance > summary::-webkit-details-marker { display: none; }
+.adm-compliance > summary::after { content: '›'; order: 3; color: var(--muted); font-size: 25px; line-height: 1; transform: rotate(90deg); transition: transform .16s ease; }
+.adm-compliance:not([open]) > summary::after { transform: rotate(0deg); }
+.adm-compliance > summary span:first-child { display: grid; gap: 3px; }
+.adm-compliance > summary b { font-size: 16px; }
+.adm-compliance > summary small { color: var(--muted); font-size: 13px; font-weight: 500; }
+.adm-compliance-body { display: grid; gap: 26px; padding: 0 20px 22px; border-top: 1px solid var(--line); }
+.adm-compliance-body > .notice { margin: 18px 0 -8px; }
+.adm-compliance-body section + section { padding-top: 24px; border-top: 1px solid var(--line); }
+.adm-compliance-profile { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.adm-compliance-profile label, .adm-compliance-lookup label { display: grid; align-content: start; gap: 5px; color: var(--muted); font-size: 12.5px; font-weight: 700; }
+.adm-compliance-profile .wide { grid-column: 1 / -1; }
+.adm-compliance-profile input, .adm-compliance-profile select, .adm-compliance-profile textarea, .adm-compliance-lookup textarea {
+  min-width: 0; width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--fg); background: var(--bg); font: inherit; font-size: 14px;
+}
+.adm-compliance-profile textarea, .adm-compliance-lookup textarea { resize: vertical; }
+.adm-compliance-profile small { font-size: 11.5px; font-weight: 500; }
+.adm-compliance-lookup { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; }
+.adm-compliance-lookup label { grid-column: 1 / -1; }
+.adm-compliance-lookup textarea { grid-column: 1; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.adm-compliance-lookup button { grid-column: 2; grid-row: 2; }
+.adm-compliance-warnings { display: grid; gap: 7px; margin: 12px 0; }
+.adm-compliance-warning { display: flex; gap: 8px; align-items: flex-start; padding: 9px 11px; border: 1px solid color-mix(in srgb, var(--warn) 38%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--warn) 8%, var(--card)); font-size: 13px; }
+.adm-compliance-warning.bad { border-color: color-mix(in srgb, var(--bad) 38%, var(--line)); background: color-mix(in srgb, var(--bad) 7%, var(--card)); }
+.adm-compliance-warning.ok { border-color: color-mix(in srgb, var(--ok) 34%, var(--line)); background: color-mix(in srgb, var(--ok) 7%, var(--card)); }
+#c-preview-wrap { margin-top: 12px; }
+#c-preview td:first-child { white-space: normal; min-width: 160px; }
+#c-preview td small { line-height: 1.45; }
+.adm-attest { display: flex; align-items: flex-start; gap: 9px; padding: 12px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); font-size: 13.5px; line-height: 1.5; }
+.adm-attest input { margin-top: 3px; }
+.adm-compliance-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 13px; }
+@media (max-width: 900px) {
+  .adm-compliance-profile { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .adm-compliance > summary { align-items: flex-start; padding: 16px; }
+  .adm-compliance > summary .badge-v { display: none; }
+  .adm-compliance-body { padding: 0 16px 18px; }
+  .adm-compliance-profile { grid-template-columns: 1fr; }
+  .adm-compliance-profile .wide { grid-column: auto; }
+  .adm-compliance-lookup { grid-template-columns: 1fr; }
+  .adm-compliance-lookup textarea, .adm-compliance-lookup button { grid-column: 1; grid-row: auto; }
+}

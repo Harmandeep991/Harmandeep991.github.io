@@ -46,6 +46,11 @@
   };
   const planName = (p) => p.planName || (p.plan === 'custom' ? `${PRODUCT[p.product] || 'Product'} custom · ${p.days} days` : p.plan === 'comp' ? 'Complimentary' : p.plan);
   const STATUS = { success: ['Paid', 'ok'], applying: ['Applying', 'warn'], pending: ['Pending', 'warn'], failed: ['Failed', 'bad'], cancelled: ['Cancelled', 'off'], abandoned: ['Abandoned', 'off'] };
+  const COMPLIANCE_PDF = {
+    proof: 'proof-of-delivery',
+    declaration: 'business-declaration',
+    invoices: 'transaction-invoices',
+  };
 
   function stats(el, items) {
     el.replaceChildren(
@@ -90,6 +95,175 @@
     });
     const legend = keys.length > 1 ? h('div', { class: 'adm-legend' }, keys.map((k) => h('span', {}, h('i', { class: k.cls }), k.label))) : null;
     el.replaceChildren(svg, legend || '');
+  }
+
+  // ---- Cashfree compliance documents -------------------------------------------
+  const complianceIds = () => [...new Set(q('#c-identifiers').value.split(/[\s,;]+/).map((x) => x.trim()).filter(Boolean))];
+  const profileForm = () => q('#c-profile');
+  const complianceProfileBody = () => {
+    const form = profileForm();
+    const value = (name) => form.elements[name].value.trim();
+    return {
+      legalName: value('legalName'),
+      tradeName: value('tradeName'),
+      merchantId: value('merchantId'),
+      website: value('website'),
+      address: value('address'),
+      supportEmail: value('supportEmail'),
+      supportPhone: value('supportPhone'),
+      authorisedSignatory: value('authorisedSignatory'),
+      designation: value('designation'),
+      place: value('place'),
+      invoicePrefix: value('invoicePrefix').toUpperCase(),
+      invoiceNextNumber: Number(value('invoiceNextNumber')),
+      gstStatus: value('gstStatus'),
+      gstin: value('gstin').toUpperCase(),
+      sellerState: value('sellerState'),
+      sellerStateCode: value('sellerStateCode'),
+      sac: value('sac'),
+      defaultTaxRate: value('defaultTaxRate') === '' ? null : Number(value('defaultTaxRate')),
+    };
+  };
+  const toggleGstFields = () => {
+    const registered = profileForm().elements.gstStatus.value === 'registered';
+    qa('.c-gst-field').forEach((label) => {
+      label.hidden = !registered;
+      const input = q('input', label);
+      if (input) input.required = registered;
+    });
+  };
+  function fillComplianceProfile(profile = {}) {
+    const form = profileForm();
+    for (const field of form.elements) {
+      if (!field.name || profile[field.name] == null) continue;
+      field.value = profile[field.name];
+    }
+    toggleGstFields();
+  }
+  async function ensureComplianceProfile() {
+    if (state.compliance.profileLoaded) return;
+    const r = await api('/admin/compliance/profile');
+    state.compliance.profileLoaded = true;
+    state.compliance.profile = r.profile || {};
+    fillComplianceProfile(state.compliance.profile);
+  }
+  const warningText = (warning) => typeof warning === 'string' ? warning : warning?.message || warning?.error || 'Review this transaction before generating documents.';
+  const warningLevel = (warning) => typeof warning === 'string' ? 'warning' : warning?.level || warning?.severity || (warning?.blocking ? 'error' : 'warning');
+  function renderComplianceWarnings(result) {
+    const root = q('#c-warnings');
+    const warnings = [...(result.warnings || [])];
+    for (const id of result.notFound || []) {
+      const alreadyIncluded = warnings.some((warning) => warning?.transactionId === id || (warningText(warning).includes(id) && /not found|matched/i.test(warningText(warning))));
+      if (!alreadyIncluded) warnings.push({ level: 'error', transactionId: id, message: `No payment matched ${id}. Check the Cashfree payment ID or SL order ID.` });
+    }
+    if (!warnings.length) warnings.push({ level: 'ok', message: 'The stored payment, access and merchant records passed the document checks.' });
+    root.hidden = false;
+    root.replaceChildren(...warnings.map((warning) => {
+      const level = warningLevel(warning);
+      const kind = level === 'error' || level === 'bad' ? 'bad' : level === 'ok' ? 'ok' : '';
+      return h('div', { class: `adm-compliance-warning ${kind}` }, h('b', {}, kind === 'bad' ? '✕' : kind === 'ok' ? '✓' : '!'), h('span', {}, warningText(warning)));
+    }));
+  }
+  const customerOf = (tx) => tx.customer || {};
+  const evidenceOf = (tx) => Array.isArray(tx.emailEvidence) ? tx.emailEvidence : [];
+  function renderCompliancePreview(result) {
+    state.compliance.preview = result;
+    if (result.profile) {
+      state.compliance.profile = result.profile;
+      fillComplianceProfile(result.profile);
+    }
+    renderComplianceWarnings(result);
+    const rows = (result.transactions || []).map((tx) => {
+      const customer = customerOf(tx);
+      const invoice = tx.invoice || {};
+      const email = evidenceOf(tx);
+      return h('tr', {},
+        h('td', {}, h('b', {}, tx.gatewayRef || tx.cashfreePaymentId || 'Cashfree ID missing'), h('br'), h('small', { class: 'muted' }, tx.txnId || tx.orderId || '–')),
+        h('td', {}, customer.name || tx.customerName || '–', h('br'), h('small', { class: 'muted' }, customer.email || tx.email || '–')),
+        h('td', {}, tx.planName || tx.plan || tx.product?.name || PRODUCT[tx.product] || tx.product || '–', h('br'), h('small', { class: 'muted' }, tx.days ? `${tx.days} days` : 'Period from access record')),
+        h('td', {}, `${tx.currency || ''} ${Number(tx.amount || 0).toFixed(2)}`, h('br'), h('small', { class: 'muted' }, `Paid ${dt(tx.paidAt)}`)),
+        h('td', {}, tx.status === 'success' ? badge('Paid', 'ok') : badge(tx.status || 'Unknown', 'bad'), h('br'), h('small', { class: 'muted' }, `Access ${d(tx.serviceStartsAt || tx.entitlementAppliedAt)}–${d(tx.paidUntil)}`)),
+        h('td', {}, email.length ? `${email.length} email record${email.length === 1 ? '' : 's'}` : 'No email evidence', h('br'), h('small', { class: 'muted' }, email.length ? 'Provider acceptance only; not proof of reading' : 'Add other delivery evidence')),
+        h('td', {}, invoice.number || 'Reserved on generation', invoice.issuedAt ? h('small', { class: 'muted' }, `Issued ${d(invoice.issuedAt)}`) : null)
+      );
+    });
+    table(q('#c-preview'), ['Cashfree / order', 'Customer', 'Service', 'Payment', 'Access', 'Email evidence', 'Invoice'], rows, 'No matching transactions.');
+    q('#c-preview-wrap').hidden = !rows.length;
+    q('#c-email-actions').hidden = !rows.length;
+    q('#c-status').textContent = `${rows.length} transaction${rows.length === 1 ? '' : 's'} checked${(result.notFound || []).length ? ` · ${(result.notFound || []).length} not found` : ''}.`;
+    updateComplianceActions();
+  }
+  function updateComplianceActions() {
+    const result = state.compliance.preview;
+    const hasTransactions = (result?.transactions || []).length > 0 && !(result?.notFound || []).length && !(result?.ambiguous || []).length;
+    const readyFor = result?.readyFor || {
+      proofOfDelivery: !!result?.ready,
+      businessDeclaration: !!result?.ready,
+      transactionInvoices: !!result?.ready,
+    };
+    const deliveryEmailReady = hasTransactions && (result.transactions || []).every((transaction) => !(transaction.warnings || []).some((warning) => warning.severity === 'error'));
+    const attested = q('#c-attest').checked;
+    q('#c-proof').disabled = !hasTransactions || !readyFor.proofOfDelivery || !attested || state.compliance.busy;
+    q('#c-declaration').disabled = !hasTransactions || !readyFor.businessDeclaration || !attested || state.compliance.busy;
+    q('#c-invoices').disabled = !hasTransactions || !readyFor.transactionInvoices || !attested || state.compliance.busy;
+    q('#c-send-email').disabled = !deliveryEmailReady || state.compliance.busy;
+    const allReady = hasTransactions && readyFor.proofOfDelivery && readyFor.businessDeclaration && readyFor.transactionInvoices;
+    const someReady = hasTransactions && (readyFor.proofOfDelivery || readyFor.businessDeclaration || readyFor.transactionInvoices);
+    const badgeEl = q('#c-ready-badge');
+    badgeEl.textContent = allReady ? (attested ? 'Ready' : 'Review required') : someReady ? 'Partly ready' : result ? 'Needs attention' : 'Not prepared';
+    badgeEl.className = `badge-v ${allReady && attested ? 'ok' : someReady ? 'warn' : 'off'}`;
+  }
+  async function previewCompliance() {
+    const identifiers = complianceIds();
+    if (!identifiers.length) throw new Error('Enter at least one Cashfree payment ID or SL order ID.');
+    if (identifiers.length > 50) throw new Error('Generate documents for no more than 50 transactions at a time.');
+    q('#c-status').textContent = 'Checking payment, access and email records…';
+    const result = await api('/admin/compliance/preview', { method: 'POST', body: { identifiers } });
+    state.compliance.identifiers = identifiers;
+    renderCompliancePreview(result);
+  }
+  function fileNameFrom(res, fallback) {
+    const header = res.headers.get('content-disposition') || '';
+    const encoded = header.match(/filename\*=UTF-8''([^;]+)/i)?.[1];
+    if (encoded) return decodeURIComponent(encoded.replace(/["']/g, ''));
+    return header.match(/filename="?([^";]+)"?/i)?.[1] || fallback;
+  }
+  async function downloadCompliancePdf(kind, button) {
+    if (!q('#c-attest').checked) return toast('Confirm the accuracy statement before generating documents.');
+    const identifiers = state.compliance.identifiers;
+    if (!identifiers.length || button.disabled) return toast('Check the transactions and resolve the blocking warnings for this document first.');
+    state.compliance.busy = true;
+    updateComplianceActions();
+    button.textContent = 'Generating…';
+    const original = button.dataset.label;
+    try {
+      await api('/admin/me'); // refresh an expired session before the binary request
+      const res = await fetch(`${ACCOUNT.API_URL}/admin/compliance/pdf/${COMPLIANCE_PDF[kind]}`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${session.get()?.accessToken || ''}`, 'Content-Type': 'application/json', Accept: 'application/pdf, application/json' },
+        body: JSON.stringify({ identifiers, attested: true }),
+      });
+      if (!res.ok) {
+        const problem = await res.json().catch(() => ({}));
+        throw new Error(problem.error || `Document generation failed (${res.status}).`);
+      }
+      const blob = await res.blob();
+      if (blob.type && !blob.type.startsWith('application/pdf')) throw new Error('The server did not return a PDF.');
+      const href = URL.createObjectURL(blob);
+      const fallback = `submit-later-${COMPLIANCE_PDF[kind]}-${new Date().toISOString().slice(0, 10)}.pdf`;
+      const a = h('a', { href, download: fileNameFrom(res, fallback) });
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(href), 2000);
+      toast('PDF downloaded. Review it before uploading to Cashfree.');
+      const refreshed = await api('/admin/compliance/preview', { method: 'POST', body: { identifiers } });
+      renderCompliancePreview(refreshed);
+    } catch (error) {
+      toast(error.message || 'The PDF could not be generated.');
+    } finally {
+      state.compliance.busy = false;
+      button.textContent = original;
+      updateComplianceActions();
+    }
   }
 
   // ---- Views ---------------------------------------------------------------------
@@ -149,7 +323,7 @@
         ['This month', `${u.plan.freeUsed} of ${u.plan.freeLimit}`, 'free schedules used'],
         ['Extension activity', u.extension ? 'Previously connected' : 'Not yet seen', `${r.sessions.length} active sign-ins · not a live connection check`],
       ]);
-      table(q('#ud-pay'), ['Transaction', 'Plan', 'Amount', 'Status', 'Date'], r.payments.map((p) => h('tr', {}, h('td', {}, p.txnId), h('td', {}, planName(p)), h('td', {}, money(p.amount, p.currency)), h('td', {}, badge(...(STATUS[p.status] || [p.status]))), h('td', {}, dt(p.createdAt)))), 'No payments.');
+      table(q('#ud-pay'), ['Transaction', 'Plan', 'Amount', 'Status', 'Date'], r.payments.map((p) => h('tr', {}, h('td', {}, p.txnId, p.gatewayRef ? h('br') : null, p.gatewayRef ? h('small', { class: 'muted' }, `Cashfree: ${p.gatewayRef}`) : null), h('td', {}, planName(p)), h('td', {}, money(p.amount, p.currency)), h('td', {}, badge(...(STATUS[p.status] || [p.status]))), h('td', {}, dt(p.createdAt)))), 'No payments.');
       const OFFER = { open: ['Waiting for payment', 'warn'], paid: ['Paid', 'ok'], cancelled: ['Cancelled', 'off'] };
       table(
         q('#ud-offers'),
@@ -221,18 +395,19 @@
 
     async payments() {
       const params = new URLSearchParams({ status: q('#p-status').value, from: q('#p-from').value, to: q('#p-to').value });
-      const r = await api(`/admin/payments?${params}`);
+      const [r] = await Promise.all([api(`/admin/payments?${params}`), ensureComplianceProfile()]);
       syncCurrency(r.currency);
       q('#p-total').textContent = `${r.count} paid · ${money(r.total)}${r.matching > r.shown ? ` · showing the latest ${r.shown} of ${r.matching} (export has all)` : ''}`;
       table(
         q('#p-table'),
         ['Transaction', 'Customer', 'Plan', 'Amount', 'Status', 'Mode', 'Created', ''],
         r.payments.map((p) => {
-          const recheck = p.status === 'pending' || p.status === 'applying' || p.status === 'abandoned' || p.status === 'failed'
+          const missingCashfreePaymentId = p.provider === 'cashfree' && (!p.gatewayRef || (p.gatewayOrderId && String(p.gatewayRef) === String(p.gatewayOrderId)));
+          const recheck = p.status === 'pending' || p.status === 'applying' || p.status === 'abandoned' || p.status === 'failed' || missingCashfreePaymentId
             ? h('button', { type: 'button', class: 'btn sm soft', onclick: (e) => act(e.target, () => api(`/admin/payments/${p.txnId}/recheck`, { method: 'POST' }), (o) => `${p.provider === 'cashfree' ? 'Cashfree' : 'PayU'} says: ${o.status}${o.changed ? ' (updated)' : ''}`, load.payments) }, 'Re-check')
             : null;
           return h('tr', {},
-            h('td', {}, p.txnId, p.reason ? h('br') : null, p.reason ? h('small', { class: 'muted' }, p.reason) : null),
+            h('td', {}, p.txnId, p.gatewayRef ? h('br') : null, p.gatewayRef ? h('small', { class: 'muted' }, `Cashfree payment: ${p.gatewayRef}`) : null, p.reason ? h('br') : null, p.reason ? h('small', { class: 'muted' }, p.reason) : null),
             h('td', {}, p.userId ? h('a', { href: `#user/${p.userId}` }, p.email) : p.email),
             h('td', {}, planName(p), h('br'), h('small', { class: 'muted' }, p.provider === 'cashfree' ? 'Cashfree' : 'PayU')), h('td', {}, money(p.amount, p.currency)), h('td', {}, badge(...(STATUS[p.status] || [p.status]))), h('td', {}, p.mode || '–'), h('td', {}, dt(p.createdAt)), h('td', {}, recheck));
         }),
@@ -315,7 +490,11 @@
     },
   };
 
-  const state = { page: 0, user: null };
+  const state = {
+    page: 0,
+    user: null,
+    compliance: { profileLoaded: false, profile: null, identifiers: [], preview: null, busy: false },
+  };
 
   // Runs an admin action: shows a toast with the result, then reloads the view.
   async function act(btn, fn, okText, after) {
@@ -372,6 +551,52 @@
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     };
+    profileForm().elements.gstStatus.onchange = toggleGstFields;
+    profileForm().addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = profileForm();
+      if (!form.reportValidity()) return;
+      const body = complianceProfileBody();
+      if (!['registered', 'not_registered'].includes(body.gstStatus)) return toast('Choose whether the merchant is GST-registered.');
+      act(q('#c-save-profile'), () => api('/admin/compliance/profile', { method: 'PATCH', body }), 'Declaration profile saved', async () => {
+        state.compliance.profile = body;
+        q('#c-profile-status').textContent = `Saved ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+        if (state.compliance.identifiers.length) await previewCompliance();
+      });
+    });
+    q('#c-lookup').addEventListener('submit', (event) => {
+      event.preventDefault();
+      act(q('#c-load'), previewCompliance, 'Transactions checked');
+    });
+    q('#c-identifiers').addEventListener('input', () => {
+      if (!state.compliance.preview) return;
+      state.compliance.preview = null;
+      state.compliance.identifiers = [];
+      q('#c-preview-wrap').hidden = true;
+      q('#c-email-actions').hidden = true;
+      q('#c-warnings').hidden = true;
+      q('#c-status').textContent = 'Transaction IDs changed. Check them again before generating.';
+      q('#c-attest').checked = false;
+      updateComplianceActions();
+    });
+    q('#c-attest').onchange = updateComplianceActions;
+    q('#c-send-email').onclick = () => {
+      const identifiers = state.compliance.identifiers;
+      const count = state.compliance.preview?.transactions?.length || 0;
+      if (!identifiers.length || !count) return toast('Check the transactions before sending delivery confirmation.');
+      if (!window.confirm(`Send a payment receipt and access confirmation email for ${count} transaction${count === 1 ? '' : 's'}? This contacts the customer${count === 1 ? '' : 's'} now.`)) return;
+      act(
+        q('#c-send-email'),
+        () => api('/admin/compliance/delivery-email', { method: 'POST', body: { identifiers, confirm: true } }),
+        (out) => `${out.sent.filter((item) => item.sent).length} delivery confirmation email${out.sent.length === 1 ? '' : 's'} accepted by the provider`,
+        previewCompliance
+      );
+    };
+    for (const [id, kind] of [['#c-proof', 'proof'], ['#c-declaration', 'declaration'], ['#c-invoices', 'invoices']]) {
+      const button = q(id);
+      button.dataset.label = button.textContent;
+      button.onclick = () => downloadCompliancePdf(kind, button);
+    }
     q('#r-status').onchange = load.requests;
     q('#e-days').onchange = load.errors;
     q('#m-q').addEventListener('input', () => {
