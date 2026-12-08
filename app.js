@@ -876,6 +876,122 @@ function renderChecklist() {
   $('#cl-bar').firstElementChild.style.width = `${(n / total) * 100}%`;
 }
 
+const paymentPdfLinks = new Map();
+const paymentPdfRequests = new Map();
+
+function pdfLinkExpiry(value) {
+  let expiresAt = typeof value === 'number' ? value : Date.parse(value || '');
+  if (expiresAt > 0 && expiresAt < 1e12) expiresAt *= 1000;
+  return Number.isFinite(expiresAt) ? expiresAt : Date.now() + 4 * 60_000;
+}
+
+async function paymentPdfLink(txnId) {
+  const cached = paymentPdfLinks.get(txnId);
+  if (cached?.expiresAt > Date.now() + 30_000) return cached.url;
+  if (paymentPdfRequests.has(txnId)) return paymentPdfRequests.get(txnId);
+  const pending = api(`/payments/${encodeURIComponent(txnId)}/pdf-link`, { method: 'POST' })
+    .then((result) => {
+      const raw = result.url || result.link;
+      if (!raw) throw new Error('The server did not return a PDF link.');
+      const url = new URL(raw, `${ACCOUNT.API_URL}/`);
+      if (url.origin !== new URL(ACCOUNT.API_URL).origin) throw new Error('The server returned an invalid PDF link.');
+      const entry = { url: url.href, expiresAt: pdfLinkExpiry(result.expiresAt) };
+      paymentPdfLinks.set(txnId, entry);
+      return entry.url;
+    })
+    .finally(() => paymentPdfRequests.delete(txnId));
+  paymentPdfRequests.set(txnId, pending);
+  return pending;
+}
+
+async function copyPaymentPdfLink(url) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(url);
+      return;
+    } catch {}
+  }
+  const area = document.createElement('textarea');
+  area.value = url;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.opacity = '0';
+  document.body.append(area);
+  area.select();
+  const copied = document.execCommand('copy');
+  area.remove();
+  if (!copied) throw new Error('Could not copy the link.');
+}
+
+function preparingPdfTab() {
+  const tab = window.open('about:blank', '_blank');
+  if (!tab) return null;
+  tab.opener = null;
+  tab.document.write('<!doctype html><meta name="referrer" content="no-referrer"><title>Preparing PDF receipt</title><p style="font:16px system-ui;padding:24px">Preparing your PDF receipt…</p>');
+  tab.document.close();
+  return tab;
+}
+
+async function runPaymentPdfAction(button, payment, action) {
+  const tab = action === 'view' ? preparingPdfTab() : null;
+  if (action === 'view' && !tab) return toast('Allow pop-ups for Submit Later, then try View again.');
+  const original = button.textContent;
+  button.disabled = true;
+  button.setAttribute('aria-busy', 'true');
+  button.textContent = action === 'copy' ? 'Copying…' : 'Preparing…';
+  try {
+    const url = await paymentPdfLink(payment.txnId);
+    if (action === 'view') {
+      tab.location.replace(url);
+    } else if (action === 'download') {
+      const downloadUrl = new URL(url);
+      downloadUrl.searchParams.set('download', '1');
+      const link = document.createElement('a');
+      link.href = downloadUrl.href;
+      link.download = `submit-later-receipt-${payment.txnId}.pdf`;
+      link.rel = 'noopener noreferrer';
+      document.body.append(link);
+      link.click();
+      link.remove();
+    } else {
+      await copyPaymentPdfLink(url);
+      toast('Secure PDF link copied. It expires in 10 minutes.');
+    }
+  } catch (error) {
+    tab?.close();
+    toast(error instanceof ApiError ? messageFor(error) : error.message || 'Could not prepare the PDF receipt.');
+  } finally {
+    button.disabled = false;
+    button.removeAttribute('aria-busy');
+    button.textContent = original;
+  }
+}
+
+function paymentPdfActions(payment) {
+  if (payment.status !== 'success') {
+    const empty = document.createElement('span');
+    empty.className = 'invoice-pdf-empty';
+    empty.textContent = '—';
+    return empty;
+  }
+  const actions = document.createElement('div');
+  actions.className = 'invoice-pdf-actions';
+  for (const [action, label, className] of [
+    ['view', 'View', 'btn sm soft'],
+    ['download', 'Download', 'btn sm line'],
+    ['copy', 'Copy link', 'btn sm line'],
+  ]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = className;
+    button.textContent = label;
+    button.setAttribute('aria-label', `${label} PDF receipt for transaction ${payment.txnId}`);
+    button.addEventListener('click', () => runPaymentPdfAction(button, payment, action));
+    actions.append(button);
+  }
+  return actions;
+}
+
 function renderPayments(list) {
   const body = $('#payments tbody');
   $('#payments-empty').hidden = list.length > 0;
@@ -902,6 +1018,9 @@ function renderPayments(list) {
         }
         tr.append(td);
       });
+      const pdf = document.createElement('td');
+      pdf.append(paymentPdfActions(p));
+      tr.append(pdf);
       return tr;
     })
   );

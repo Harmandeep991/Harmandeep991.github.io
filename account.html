@@ -24,7 +24,7 @@
 <script src="theme.js?v=20261125-white"></script>
 <link rel="stylesheet" href="style.css?v=20261125-white">
 <link rel="stylesheet" href="auth.css">
-<link rel="stylesheet" href="dashboard.css?v=20261103-feature-guides">
+<link rel="stylesheet" href="dashboard.css?v=20261208-payment-pdfs">
 <link rel="stylesheet" href="forms-addon.css">
 <link rel="stylesheet" href="scheduler-addon.css?v=20261104-products">
 </head>
@@ -306,7 +306,7 @@
 
     <!-- Invoices -->
     <section class="view" data-view="invoices" hidden>
-      <div class="view-head"><h1>Invoices</h1><p>Every payment is also emailed to you as a receipt.</p></div>
+      <div class="view-head"><h1>Invoices</h1><p>Paid transactions include a PDF receipt you can view, download or share with a secure link that lasts 10 minutes.</p></div>
       <div class="card">
         <div class="empty" id="payments-empty">
           <span class="empty-ic"><svg><use href="#i-receipt"/></svg></span>
@@ -314,7 +314,7 @@
           <p>Receipts for your payments will appear here.</p>
           <a class="btn sm soft" href="#billing">See plans</a>
         </div>
-        <div class="table-wrap"><table id="payments" hidden><thead><tr><th>Date</th><th>Plan</th><th>Amount</th><th>Status</th><th>Transaction ID</th></tr></thead><tbody></tbody></table></div>
+        <div class="table-wrap"><table id="payments" hidden><thead><tr><th>Date</th><th>Plan</th><th>Amount</th><th>Status</th><th>Transaction ID</th><th>PDF receipt</th></tr></thead><tbody></tbody></table></div>
       </div>
     </section>
 
@@ -647,7 +647,7 @@
     if (el && e.detail?.name) el.textContent = 'Welcome back, ' + e.detail.name.split(' ')[0];
   });
 </script>
-<script src="app.js?v=20261104-products"></script>
+<script src="app.js?v=20261208-payment-pdfs"></script>
 <script src="forms-module.js?v=20261103-google-status"></script>
 <script src="scheduler-module.js?v=20261104-products"></script>
 </body>
